@@ -1,0 +1,423 @@
+/* The Home hero and its ticker, transplanted from the demo site (gazmin-wordpress/site,
+ * app/globals.css and app/base.css, HEAD 1d6610c). Rules are copied as they were; what changed:
+ * - generic classes (.container, .btn, .glass, .w, .dust, .spotlight, headings) are scoped under
+ *   :where(.home-hero) so they never reach the WordPress-style pages; :where() adds no specificity,
+ *   so the rules still win and lose against each other exactly as they did in the demo;
+ * - the hero sits under the white header instead of behind a floating one, so it is the screen
+ *   minus the header tall, with less top padding;
+ * - it carries its own night-navy ground and the demo's three blooms (they were on body::before),
+ *   so its fading foot still lands on navy; the ticker closes it on the same navy.
+ * State, keyframes, reveal and the motion switch stay global: the rest of the site uses them too. */
+
+/* ---------- Global state ---------- */
+
+/* Loops run only while their zone is on screen, and never once the motion switch is off. */
+.motion-off, .js [data-loop]:not(.is-live) { --loop-state: paused; }
+
+/* The reveal (visible without script, at its end state under reduced motion). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(0.4em); filter: blur(10px); } }
+@keyframes beam { from { opacity: 0; transform: translate(-18%, -18%) rotate(32deg) scale(0.7); } }
+@keyframes mote {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(var(--dx), -160px, 0); }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+@keyframes glint { 0%, 30% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+@keyframes pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(4); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- The hero's ground and type (from the demo's base.css) ---------- */
+
+.home-hero {
+  --font-display: var(--font-league-spartan), ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(38% 30% at 14% 10%, var(--color-bloom-gold), transparent 72%),
+    radial-gradient(40% 36% at 88% 78%, var(--color-bloom-navy), transparent 74%),
+    radial-gradient(30% 26% at 70% 26%, var(--color-bloom-gold-2), transparent 70%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.home-hero) ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:where(.home-hero) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:where(.home-hero) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+:where(.home-hero) h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+:where(.home-hero) p { margin: 0; text-wrap: pretty; }
+:where(.home-hero) .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+
+/* Glass: an ivory fill brighter at the top, a hairline edge and a top highlight. */
+:where(.home-hero) .glass {
+  background: linear-gradient(180deg, var(--color-glass-sheen), transparent 42%), var(--color-glass);
+  border: 1px solid var(--color-glass-edge);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 1px 0 var(--color-glass-hi);
+}
+
+/* ---------- Controls ---------- */
+
+:where(.home-hero) .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding-inline: var(--space-lg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: 500 var(--text-md) / 1 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  translate: var(--pull-x, 0px) var(--pull-y, 0px);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-long) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    translate 0.35s var(--ease-out);
+}
+/* A sheen crosses the button on hover. */
+:where(.home-hero) .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, var(--color-sheen) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+  pointer-events: none;
+}
+:where(.home-hero) .btn:hover::after { transform: translateX(120%); }
+:where(.home-hero) .btn:hover { background: var(--color-gold-hi); border-color: var(--color-gold-hi); box-shadow: 0 12px 36px -14px var(--color-accent); }
+:where(.home-hero) .btn:active { transform: translateY(1px); }
+:where(.home-hero) .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+:where(.home-hero) .btn--quiet { background: transparent; border-color: var(--color-edge); color: var(--color-ink); }
+:where(.home-hero) .btn--quiet:hover { background: var(--color-glass); border-color: var(--color-ink-2); box-shadow: none; }
+
+/* ---------- Light effects ---------- */
+
+/* Words of the title rise one after another, out of a soft blur. */
+:where(.home-hero) .w { display: inline-block; animation: rise 0.9s var(--ease-out) both; animation-delay: calc(var(--w, 0) * 70ms + 100ms); }
+
+/* A beam of gold light sweeps in from the top-left once, then holds. */
+:where(.home-hero) .spotlight {
+  position: absolute;
+  z-index: -1;
+  top: -38%;
+  left: -24%;
+  width: 110%;
+  height: 110%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 17% at 50% 50%, var(--color-beam), transparent 100%);
+  transform: rotate(32deg);
+  animation: beam 2.6s var(--ease-out) 0.2s both;
+}
+
+/* Gold motes drifting up through the light. */
+:where(.home-hero) .dust { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+:where(.home-hero) .dust span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--color-gold-hi);
+  box-shadow: 0 0 8px 1px var(--color-mote);
+  opacity: 0;
+  animation: mote var(--d) linear var(--t) infinite;
+  animation-play-state: var(--loop-state, running);
+}
+
+/* ---------- The hero ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--ga-header-h));
+  isolation: isolate;
+  overflow: clip;
+}
+.hero__media { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.hero__media video, .hero__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.94) contrast(1.04); }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 34%, transparent 82%),
+    var(--color-veil);
+}
+/* The picture and its scrim fade out at the foot, so the hero melts into its navy ground. */
+.hero__media, .hero::before {
+  -webkit-mask: linear-gradient(180deg, var(--color-ink) 60%, transparent);
+  mask: linear-gradient(180deg, var(--color-ink) 60%, transparent);
+}
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  /* The demo cleared a floating 76px header with 144px; this header sits above the hero instead. */
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+/* The hero settles once on load: a self-running animation, so it never waits for script. */
+.hero__text > :not(h1) { animation: settle 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
+.hero h1 { max-width: 17ch; font-size: clamp(2.5rem, 4vw + 1rem, 4.5rem); line-height: 1.02; }
+/* The signature on the first screen: the trade map in a navy glass card over the video. */
+.hero__map {
+  padding: var(--space-lg);
+  background: var(--color-glass-solid);
+  animation: settle 1s var(--ease-out) 0.5s both;
+}
+.hero__map .map__label { font-size: var(--text-sm); }
+.hero__map figcaption { margin-top: var(--space-md); font-size: var(--text-sm); line-height: 1.5; }
+/* The one gold phrase, with a slow glint running along it. */
+.hero__accent .w {
+  background: linear-gradient(100deg, var(--color-gold-lo) 0 40%, var(--color-gold-hi) 50%, var(--color-gold-lo) 60% 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rise 0.9s var(--ease-out) both, glint 6s linear 2;
+  animation-delay: calc(var(--w, 0) * 70ms + 100ms), 1.6s;
+  animation-play-state: running, var(--loop-state, running);
+}
+.hero__lede { margin-top: var(--space-lg); max-width: 38ch; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.hero__foot { position: absolute; inset: auto 0 var(--space-lg); }
+.loop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-solid);
+  color: var(--color-ink-2);
+  font: 500 var(--text-sm) / 1 var(--font-body);
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.loop-toggle:hover { color: var(--color-ink); border-color: var(--color-ink-2); }
+.loop-toggle:active { transform: translateY(1px); }
+.loop-toggle svg { width: 16px; height: 16px; }
+html:not(.js) .loop-toggle { display: none; }
+@media (prefers-reduced-motion: reduce) { .loop-toggle { display: none; } }
+
+/* ---------- Trade map: the signature ---------- */
+
+.map { margin: 0; }
+.map__canvas { position: relative; aspect-ratio: 119 / 60; }
+.map__dots {
+  position: absolute;
+  inset: 0;
+  background: var(--color-muted);
+  opacity: 0.55;
+  -webkit-mask: url("/media/world-dots.svg") center / 100% 100% no-repeat;
+  mask: url("/media/world-dots.svg") center / 100% 100% no-repeat;
+}
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map__route { fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.map__route--glow { stroke-width: 6; opacity: 0.16; }
+.map__pin { fill: var(--color-accent); }
+/* Ports and the hub pulse; cargo runs the routes. Plain elements animated by transform and opacity only. */
+.map__motion { position: absolute; inset: 0; pointer-events: none; }
+.map__pulse {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pulse 2.8s var(--ease-out) infinite;
+  animation-delay: calc(var(--i, 0) * 0.5s + 1.8s);
+  animation-play-state: var(--loop-state, running);
+}
+.map__pulse--hub { width: 16px; height: 16px; animation-delay: 1.2s; }
+/* A ship's track is the size of the map, so the keyframes' percentages are positions on the map. */
+.map__ship { position: absolute; inset: 0; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; animation-play-state: var(--loop-state, running); }
+.map__ship i { position: absolute; left: 0; top: 0; width: 6px; height: 6px; translate: -50% -50%; border-radius: 50%; background: var(--color-gold-hi); box-shadow: 0 0 8px var(--color-mote); }
+.map__label {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - var(--space-xs)));
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.map__label--left { transform: translate(calc(-100% - var(--space-xs)), -50%); }
+.map__label--below { transform: translate(-50%, var(--space-xs)); }
+.map__label--below-right { transform: translate(var(--space-2xs), var(--space-2xs)); }
+.map__label--hub { color: var(--color-accent); font-weight: 500; }
+.map figcaption { margin-top: var(--space-lg); max-width: 60ch; color: var(--color-muted); font-size: var(--text-sm); }
+/* Routes grow out of Business Bay once, as part of the reveal. */
+.js .map__routes { clip-path: circle(0% at var(--hub-x) var(--hub-y)); transition: clip-path 1.6s var(--ease-out) 0.2s; }
+.js .is-in .map__routes { clip-path: circle(150% at var(--hub-x) var(--hub-y)); }
+.motion-off .map__ship, .js .map:not(.is-live) .map__ship { display: none; }
+/* The globe (components/globe.tsx): once loaded it takes the flat map's place in the same box.
+   Reduced motion and pages without script keep the flat map, which also shows while the globe loads. */
+.map__globe { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .map__globe {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    opacity: 0;
+    cursor: grab;
+    transition: opacity 1.2s var(--ease-out);
+    -webkit-mask: linear-gradient(180deg, var(--color-ink) 78%, transparent);
+    mask: linear-gradient(180deg, var(--color-ink) 78%, transparent);
+  }
+  .js .map__globe:active { cursor: grabbing; }
+  .js .map__globe.is-ready { opacity: 1; }
+  /* Taller than the box and hung from its top: the globe sits in the middle of this, so the box shows its upper part. */
+  .map__globe-stage { position: absolute; inset: 0 0 auto; height: 180%; }
+  /* A label's anchor: the script moves it to its place on the globe every frame. Each on a layer of its own. */
+  .map__globe-label { position: absolute; inset: 0 auto auto 0; visibility: hidden; pointer-events: none; will-change: transform; }
+  .map__canvas:has(> .map__globe.is-ready) > :not(.map__globe) { opacity: 0; visibility: hidden; transition: opacity 0.8s var(--ease-out), visibility 0s 0.8s; }
+  .map:has(.map__globe.is-ready) { --loop-state: paused; }
+}
+/* On a phone the globe hangs a little lower, so the labels on its upper edge stay inside the box. */
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .map__globe-stage { top: 7%; }
+  .js .map__globe { -webkit-mask: linear-gradient(180deg, var(--color-ink) 84%, transparent); mask: linear-gradient(180deg, var(--color-ink) 84%, transparent); }
+}
+
+/* ---------- The commodity ticker: two rows sliding in opposite directions ---------- */
+
+.marquee {
+  display: grid;
+  gap: var(--space-md);
+  padding-block: var(--space-2xl);
+  overflow: clip;
+  border-block: 1px solid var(--color-glass-edge);
+  -webkit-mask: linear-gradient(90deg, transparent, var(--color-ink) 12%, var(--color-ink) 88%, transparent);
+  mask: linear-gradient(90deg, transparent, var(--color-ink) 12%, var(--color-ink) 88%, transparent);
+}
+/* Each row's duration scales with its number of names (set by components/fx.tsx), so both rows move at
+   the demo's pace (about 7.2s a name) however long the product list grows. */
+.marquee__track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 80s) linear infinite; animation-play-state: var(--loop-state, running); }
+.marquee__row--rev .marquee__track { animation-direction: reverse; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee ul { display: flex; align-items: center; gap: var(--space-xl); margin: 0; padding: 0 var(--space-xl) 0 0; list-style: none; }
+.marquee li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  color: var(--color-ink);
+  font: 700 var(--text-3xl) / 1.1 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+}
+.marquee__row--rev li { color: var(--color-muted); }
+.marquee li svg { width: 18px; height: 18px; color: var(--color-accent); }
+
+/* ---------- The desktop cursor (inside the hero only, components/cursor.tsx) ---------- */
+
+/* The normal cursor always stays. A small gold dot rides on it; over the headline the dot swells into an
+   ivory disc that inverts the letters beneath (difference blend). Fine pointers without reduced motion only. */
+.cursor { position: fixed; inset: 0 auto auto 0; z-index: var(--z-tooltip); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+/* The blend sits on the layer itself: a fixed layer is its own stacking context. */
+.cursor--disc { display: none; mix-blend-mode: difference; }
+.cursor--disc.is-heading { display: block; }
+@starting-style { .cursor--disc.is-heading .cursor__disc { scale: 0; } }
+html:not(.has-cursor) .cursor { display: none; }
+.cursor.is-on { opacity: 1; }
+.cursor.is-native { opacity: 0; }
+.cursor__dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold-hi), var(--color-gold-lo));
+  translate: calc(var(--cx, 8px) - 8px) calc(var(--cy, 8px) - 8px);
+  transition: scale 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.cursor.is-heading .cursor__dot { scale: 0; opacity: 0; }
+.cursor.is-down .cursor__dot { scale: 0.7; }
+.cursor__disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  translate: calc(var(--cx, 32px) - 32px) calc(var(--cy, 32px) - 32px);
+  scale: 0;
+  transition: scale 0.4s var(--ease-out);
+}
+.cursor.is-heading .cursor__disc { scale: 1; }
+.cursor.is-heading.is-down .cursor__disc { scale: 0.85; }
+
+/* ---------- Reduced motion, transparency, forced colours, touch ---------- */
+
+/* From the demo's base.css: a still page for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js .map__routes { clip-path: none; transition: none; }
+  :where(.home-hero) .dust, .map__ship { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .loop-toggle { background: var(--color-paper-2); }
+}
+@media (forced-colors: active) {
+  .hero__accent .w { color: CanvasText; background: none; }
+}
+/* Phones keep half the motes; what is pressed answers at once. */
+@media (pointer: coarse) {
+  :where(.home-hero) .dust span:nth-child(2n) { display: none; }
+  :where(.home-hero) .btn:active { transform: scale(0.97); }
+  .loop-toggle:active { transform: scale(0.94); }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 60rem) {
+  .hero__content { grid-template-columns: minmax(0, 1fr); }
+  .marquee li { font-size: var(--text-2xl); }
+}
+@media (max-width: 40rem) {
+  .hero__foot { inset: auto 0 var(--space-md); }
+  .map__label--hub { transform: translate(-50%, var(--space-xs)); }
+  .marquee { padding-block: var(--space-xl); }
+  .marquee li { font-size: var(--text-xl); gap: var(--space-lg); }
+  .marquee ul { gap: var(--space-lg); padding-right: var(--space-lg); }
+}

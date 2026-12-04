@@ -1,0 +1,7 @@
+/* GazMin Commodities, client site. The light WordPress theme (wp.css) with the demo's Home hero (hero.css).
+ * Tailwind is here only because the hero's tokens use its @theme (tokens.css, copied from the demo);
+ * no utility classes are used. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./hero.css";
+@import "./wp.css";

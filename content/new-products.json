@@ -1,0 +1,245 @@
+{
+  "_about": "The 24 products from the client's 'New products to be added.docx' (names only). Every blurb is an agency DRAFT that describes the product only (what it is, common grades, typical uses) and makes no claim about GazMin's business. Status stays 'draft' until the client approves the wording. photo.kind: 'stand-in' = one of the client's own photos used until a licensed photo is chosen; 'placeholder' = no photo yet (the card shows a marked placeholder). Put a photo at media-src/products/<slug>.jpg and run `node scripts/media.mjs` to publish it as /media/prod-<slug>-800|1600.webp, then set img to prod-<slug>.",
+  "products": [
+    {
+      "category": "fertilizers",
+      "slug": "ammonium-nitrate",
+      "name": "Ammonium Nitrate",
+      "sub": null,
+      "blurb": "A high-nitrogen fertiliser (about 34% N) supplied as white prills or granules, carrying nitrogen in both nitrate and ammonium form. Widely used for top-dressing cereals, grassland and other crops.",
+      "img": "prod-ammonium-nitrate",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/comm-urea-02.jpg (bagged fertiliser in a warehouse)" },
+      "status": "draft"
+    },
+    {
+      "category": "fertilizers",
+      "slug": "ammonium-sulphate",
+      "name": "Ammonium Sulphate",
+      "sub": null,
+      "blurb": "A crystalline or granular fertiliser with 21% nitrogen and 24% sulphur, chosen where crops need both nutrients. Commonly applied to rice, oilseeds and sugarcane, and on alkaline soils.",
+      "img": "prod-ammonium-sulphate",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/comm-urea-01.jpg (white crystalline fertiliser)" },
+      "status": "draft"
+    },
+    {
+      "category": "fertilizers",
+      "slug": "calcium-ammonium-nitrate-can",
+      "name": "Calcium Ammonium Nitrate",
+      "sub": "(CAN)",
+      "blurb": "A granular nitrogen fertiliser, typically 26–27% N, made by blending ammonium nitrate with calcium carbonate or dolomite. Its near-neutral effect on soil pH suits a wide range of crops and soils.",
+      "img": "prod-calcium-ammonium-nitrate-can",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/extras/comm-npk-05.jpg (granular fertiliser from a sack)" },
+      "status": "draft"
+    },
+    {
+      "category": "fertilizers",
+      "slug": "monoammonium-phosphate-map",
+      "name": "Monoammonium Phosphate",
+      "sub": "(MAP)",
+      "blurb": "A granular phosphate fertiliser, commonly grade 11-52-0, with the highest phosphorus content of the common solid fertilisers. Used for direct application at planting and as a base for NPK blends.",
+      "img": "prod-monoammonium-phosphate-map",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/extras/comm-npk-09.jpg (granular fertiliser in hand)" },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "liquefied-natural-gas-lng",
+      "name": "Liquefied Natural Gas",
+      "sub": "(LNG)",
+      "blurb": "Natural gas cooled to about −162 °C, which shrinks its volume roughly 600 times for shipment in specialised carriers. Regasified at import terminals for power generation, industry and city-gas networks.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "liquefied-petroleum-gas-lpg-propane-butane",
+      "name": "Liquefied Petroleum Gas",
+      "sub": "(LPG - Propane & Butane)",
+      "blurb": "Propane, butane and their mixtures, kept liquid under moderate pressure for storage and transport. Used for cooking and heating, as autogas, and as a petrochemical feedstock.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "light-heavy-crude-oil",
+      "name": "Light & Heavy Crude Oil",
+      "sub": null,
+      "blurb": "Unrefined petroleum graded by density (API gravity) and sulphur content, from light sweet to heavy sour. The primary feedstock for refineries producing fuels, lubricants and petrochemicals.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "gasoline-ron-91-95-98",
+      "name": "Gasoline",
+      "sub": "(RON 91, 95, 98)",
+      "blurb": "Motor gasoline in the standard octane grades RON 91, 95 and 98, for spark-ignition engines from everyday vehicles to high-compression performance engines. Specifications vary by destination market.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "petroleum-coke-petcoke",
+      "name": "Petroleum Coke",
+      "sub": "(Petcoke)",
+      "blurb": "A carbon-rich solid produced in refinery coking units. Fuel-grade petcoke fires cement kilns and power plants; calcined, anode-grade coke is used in aluminium smelting.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "naphtha",
+      "name": "Naphtha",
+      "sub": null,
+      "blurb": "A light liquid hydrocarbon from crude oil distillation and condensate processing. A key feedstock for steam crackers making ethylene and propylene, and for reformers making gasoline blending components.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "paraffin-wax",
+      "name": "Paraffin Wax",
+      "sub": null,
+      "blurb": "A white, odourless wax refined from petroleum, available fully or semi-refined in slabs or pastilles. Used in candles, packaging and coatings, rubber, cosmetics and many industrial applications.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "oil-gas",
+      "slug": "kerosene",
+      "name": "Kerosene",
+      "sub": null,
+      "blurb": "A middle-distillate fuel used for domestic heating, lighting and cooking, and as an industrial solvent and cleaning agent.",
+      "img": "prod-kerosene",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/comm-bitumen-02.jpg (fuel drums)" },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "aluminium-ingots",
+      "name": "Aluminium Ingots",
+      "sub": null,
+      "blurb": "Primary aluminium cast into ingots, typically 99.7% pure (P1020A). Remelted for extrusion, rolling and casting in construction, transport, packaging and electrical products.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "zinc-ingots",
+      "name": "Zinc Ingots",
+      "sub": null,
+      "blurb": "Refined zinc ingots, commonly Special High Grade (SHG, 99.995%). Used mainly to galvanise steel against corrosion and to make brass and die-casting alloys.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "lead-ingots",
+      "name": "Lead Ingots",
+      "sub": null,
+      "blurb": "Refined lead ingots, typically 99.97–99.99% pure. Used mostly in lead-acid batteries, and also in radiation shielding, cable sheathing and alloys.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "high-carbon-ferrochrome",
+      "name": "High Carbon Ferrochrome",
+      "sub": null,
+      "blurb": "An alloy of chromium and iron, typically 60–70% chromium with 6–8% carbon, smelted from chromite ore. The principal source of chromium for stainless steel.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "iron-ore",
+      "name": "Iron Ore",
+      "sub": null,
+      "blurb": "The raw material of steelmaking, traded as fines, lump and pellets and graded by iron content, commonly 58–65% Fe. Fed to blast furnaces and direct-reduction plants.",
+      "img": "prod-iron-ore",
+      "photo": { "kind": "stand-in", "source": "Client library: assets/commodities/home-12.jpg (open-pit mine with haul truck)" },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "bauxite",
+      "name": "Bauxite",
+      "sub": null,
+      "blurb": "The principal ore of aluminium, a rock rich in aluminium hydroxide minerals. Refined into alumina for aluminium smelting, and also used in cement, refractories and abrasives.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "manganese-ore",
+      "name": "Manganese Ore",
+      "sub": null,
+      "blurb": "Ore graded by its manganese content, used mainly to make ferromanganese and silicomanganese for steelmaking, and in battery and chemical production.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "metal-scrap",
+      "name": "Metal Scrap",
+      "sub": null,
+      "blurb": "Ferrous and non-ferrous scrap recovered from industry, construction and end-of-life products, sorted into recognised grades for remelting. Recycling it saves energy and raw materials compared with primary production.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "copper-millberry-scrap",
+      "name": "Copper Millberry Scrap",
+      "sub": null,
+      "blurb": "Clean, bright, unalloyed and uncoated bare copper wire, the highest grade of copper scrap. Its purity lets it go straight back into copper rod and other copper products.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "aluminium-scrap",
+      "name": "Aluminium Scrap",
+      "sub": null,
+      "blurb": "Scrap from aluminium extrusions, sheet, cans, wire and castings, sorted by alloy and cleanliness. Remelting it takes a small fraction of the energy needed to make primary aluminium.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "brass-scrap",
+      "name": "Brass Scrap",
+      "sub": null,
+      "blurb": "Copper-zinc alloy scrap, such as yellow brass, plumbing fittings and turnings, sorted by composition. Remelted by brass mills and foundries into rod, castings and fittings.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    },
+    {
+      "category": "metals",
+      "slug": "lead-acid-battery-scrap",
+      "name": "Lead-Acid Battery Scrap",
+      "sub": null,
+      "blurb": "Spent lead-acid batteries from vehicles and industry, the main source of recycled lead. Broken up under hazardous-waste controls: the plastic casings are separated for recycling and the lead is smelted for reuse.",
+      "img": null,
+      "photo": { "kind": "placeholder", "source": null },
+      "status": "draft"
+    }
+  ]
+}
