@@ -1,16 +1,20 @@
-/* eslint-disable @next/next/no-img-element -- static export: photos are pre-built WebP at 800/1600 with srcset */
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { Boxes, Cpu, Flame, GraduationCap, Pickaxe, Sprout, Star } from "lucide-react";
-import { type Block, type Call, type NewProduct, contact, contactForm, newProducts, pageSections, plain, slugify, texturize } from "@/content";
+import { type Block, type Call, type Hero, type NewProduct, contact, contactForm, newProducts, pageSections, plain, slugify, texturize } from "@/content";
 import { HomeHero } from "./home-hero";
+import { PageHero } from "./page-hero";
+import { Marquee3D } from "./marquee-3d";
+import { Star as StarMark } from "./fx";
+import { Photo } from "./photo";
 import { ContactForm } from "./contact-form";
 
 /*
  * Renders a page from the section list the WordPress site was generated from (content/commodities.json),
  * mirroring ../templates/generate.js: each Elementor section becomes a .ga-sec with its padding, its boxed
- * row and its columns, so every page keeps the WordPress structure and the client's words. The Home slider
- * is replaced by the demo's hero; on Business Verticals each category's new products follow its rows.
+ * row and its columns, so every page keeps the WordPress structure and the client's words. Every page opens
+ * with the demo's hero instead of its WordPress banner (Home: the video hero; inner pages: the page hero),
+ * and on Business Verticals each category's new products follow its rows.
  */
 
 type Pad = { t: "PAD"; a: number[] };
@@ -25,24 +29,6 @@ const pad = (p: Pad | undefined, fallback: number[] = [90, 90]) => {
 };
 const width = (w: number) => vars({ "--w": `${w}%` });
 const bandOf = (light?: boolean, dark?: boolean) => (dark ? "ga-section-dark" : light ? "ga-section-light" : "");
-
-/** /media/<name>-<width>.webp for a client photo ("home-03.jpg") or a product slot ("prod-naphtha"). */
-const media = (file: string, w: number) => `/media/${file.replace(/\.(jpe?g|png)$/i, "")}-${w}.webp`;
-
-function Photo({ file, alt = "", sizes, eager = false, className }: { file: string; alt?: string; sizes: string; eager?: boolean; className?: string }) {
-  return (
-    <img
-      className={className}
-      src={media(file, 1600)}
-      srcSet={`${media(file, 800)} 800w, ${media(file, 1600)} 1600w`}
-      sizes={sizes}
-      alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      decoding="async"
-    />
-  );
-}
 
 const HALF = "(max-width: 767px) 100vw, 45vw";
 const FULL = "(max-width: 1440px) 100vw, 1360px";
@@ -66,17 +52,66 @@ function Cta({ text, link }: { text: string; link: string }) {
 
 /* ---------- Section presets (generate.js: hero, block, quoteBand, iconGrid, portraitBlock, pillarsSection) ---------- */
 
-function InnerHero({ title, sub, image }: { title: string; sub?: string; image: string }) {
+/** Each inner page's hero as on the demo (../site/app/<page>/page.tsx): its photo and its button. */
+const HEROES: Record<string, { photo?: string; text: string; href: string }> = {
+  "the-group": { photo: "contact-05.jpg", text: "Send an enquiry", href: "/contact/" },
+  "corporate-profile": { photo: "contact-02.jpg", text: "Send an enquiry", href: "/contact/" },
+  "why-gazmin": { photo: "group-05.jpg", text: "Send an enquiry", href: "/contact/" },
+  "business-verticals": { text: "Send an enquiry", href: "/contact/" },
+  careers: { photo: "contact-01.jpg", text: "Apply today", href: "#apply" },
+  contact: { photo: "contact-03.jpg", text: "Send an enquiry", href: "#enquiry-form" },
+};
+
+/** The demo's wall photos (../site/content/index.ts commodityPhotos): a stronger photo for eight commodities, the WordPress one for the rest. */
+const WALL_PHOTOS: Record<string, string> = {
+  wheat: "comm-wheat-03.jpg",
+  soybeans: "comm-soybeans-02.jpg",
+  cocoa: "comm-cocoa-02.jpg",
+  nuts: "comm-nuts-03.jpg",
+  spices: "comm-spices-03.jpg",
+  "edible-industrial-oils": "comm-oils-02.jpg",
+  "animal-feed-maize-soy-meal": "comm-feed-02.jpg",
+  npk: "comm-npk-02.jpg",
+};
+
+/** An inner page's hero: the client's banner title and line (the WordPress banner photo gives way to the demo's). */
+function InnerHero({ slug, title, sub }: Hero & { slug: string }) {
+  const { photo, text, href } = HEROES[slug];
+  const wall = slug === "business-verticals";
+  // The banner line joins the four categories with middle dots; the demo sets a gold star between them.
+  const line = wall
+    ? sub.split(" · ").map((c, i) => (
+        <Fragment key={c}>
+          {i > 0 && (
+            <>
+              {" "}
+              <StarMark />{" "}
+            </>
+          )}
+          {c}
+        </Fragment>
+      ))
+    : texturize(sub);
+  const photos = wall
+    ? pageSections(slug)
+        .filter((c) => c.t === "block")
+        .map((c) => {
+          const b = c.a[0] as Block;
+          return WALL_PHOTOS[slugify(b.title)] ?? b.img;
+        })
+    : [];
   return (
-    <section className="ga-sec ga-hero-inner" style={pad(undefined)}>
-      <Photo className="ga-bg" file={image} sizes="100vw" eager />
-      <div className="ga-row">
-        <div className="ga-col">
-          <h1 className="ga-hero-title">{texturize(title)}</h1>
-          {sub && <p className="ga-hero-sub">{texturize(sub)}</p>}
-        </div>
-      </div>
-    </section>
+    <PageHero title={texturize(title)} sub={line} photo={photo} media={wall ? <Marquee3D photos={photos} /> : undefined}>
+      {href.startsWith("#") ? (
+        <a className="btn" href={href}>
+          {text}
+        </a>
+      ) : (
+        <Link className="btn" href={href}>
+          {text}
+        </Link>
+      )}
+    </PageHero>
   );
 }
 
@@ -130,6 +165,7 @@ function QuoteBand({ quote, cite, img }: { quote: string; cite: string | null; i
   return (
     <section className={`ga-sec ga-quote-band ga-section-dark${img ? " has-photo" : ""}`} style={pad(undefined, [80, 80])}>
       {img && <Photo className="ga-bg" file={img} sizes="100vw" />}
+      {img && <span className="ga-overlay" aria-hidden="true" />}
       <div className="ga-row">
         <div className="ga-col">
           <div className="ga-text">
@@ -319,6 +355,10 @@ function WidgetView({ w }: { w: Widget }) {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          {/* The dark theme adds this under every map (functions.php). */}
+          <a className="ga-map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a0 as string)}`} target="_blank" rel="noopener">
+            Open in Google Maps <span aria-hidden="true">&#8599;</span>
+          </a>
         </div>
       );
     default:
@@ -327,8 +367,10 @@ function WidgetView({ w }: { w: Widget }) {
 }
 
 function PlainSection({ settings, columns }: { settings: { css_classes?: string; padding?: Pad }; columns: Widget[] }) {
+  // The Contact hero's button jumps to the section that holds the form.
+  const form = columns.some((col) => (col.a[1] as Widget[]).some((w) => w.t === "shortcode"));
   return (
-    <section className={`ga-sec ${settings.css_classes ?? ""}`} style={pad(settings.padding)}>
+    <section id={form ? "enquiry-form" : undefined} className={`ga-sec ${settings.css_classes ?? ""}`} style={pad(settings.padding)}>
       <div className="ga-row">
         {columns.map((col, i) => {
           const [size, widgets] = col.a as [number, Widget[]];
@@ -390,8 +432,6 @@ function Section({ call, anchor }: { call: Call; anchor?: string }) {
   switch (call.t) {
     case "sliderHero":
       return <HomeHero />;
-    case "hero":
-      return <InnerHero {...(a0 as { title: string; sub?: string; image: string })} />;
     case "block":
       return <BlockSection b={a0 as Block} anchor={anchor} />;
     case "quoteBand":
@@ -428,8 +468,14 @@ export function PageSections({ slug }: { slug: string }) {
       flush();
       category = categoryOf(call);
     }
+    if (call.t === "hero") {
+      out.push(<InnerHero key={i} slug={slug} {...(call.a[0] as Hero)} />);
+      return;
+    }
     if (call.t === "block") lastLight = !!(call.a[0] as Block).light;
-    const anchor = verticals && call.t === "block" ? slugify((call.a[0] as Block).title) : undefined;
+    const title = call.t === "block" ? (call.a[0] as Block).title : "";
+    // Business Verticals entries carry their own anchors; the Careers hero's button jumps to "Apply Today".
+    const anchor = verticals && title ? slugify(title) : slug === "careers" && /^Apply Today/.test(title) ? "apply" : undefined;
     out.push(<Section key={i} call={call} anchor={anchor} />);
   });
   if (verticals) flush();

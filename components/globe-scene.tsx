@@ -332,8 +332,10 @@ export default function GlobeScene({ paused, onReady }: { paused: boolean; onRea
   const eye = place(CAMERA_LATITUDE, 0, CAMERA_DISTANCE / RADIUS - 1);
   return (
     <>
-      {/* Drawn only by the scene itself ("never" leaves every frame to it): on its timer while it runs, when turned while it is paused. */}
-      <Canvas frameloop="never" dpr={[1, 2]} camera={{ fov: 50, near: 100, far: 1800, position: eye }}>
+      {/* Drawn only by the scene itself ("never" leaves every frame to it): on its timer while it runs, when turned while it is paused.
+          The everyday graphics chip: R3F asks for "high-performance", which on two-GPU laptops wakes the discrete chip and
+          freezes the page for ~0.7 s as the globe starts (measured on a MacBook Pro); a 30 fps globe doesn't need it. */}
+      <Canvas frameloop="never" dpr={[1, 2]} gl={{ powerPreference: "low-power" }} camera={{ fov: 50, near: 100, far: 1800, position: eye }}>
         <Scene paused={paused} onReady={onReady} labels={labels} />
       </Canvas>
       {stops.map((stop, i) => (

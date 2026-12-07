@@ -62,35 +62,49 @@ For whoever downloads from the client's Freepik account (now branded Magnific). 
 
 ## New products (24): one per product, the product itself
 
-From the client's "New products to be added" list. Until these arrive, six cards use the client's own photos as stand-ins and eighteen show a "Photo to follow" tile (`content/new-products.json` records which).
-On the client site the files go in `client-site/media-src/products/`, named exactly as in the **File** column; then run `node scripts/media.mjs` and set the product's `img` to `prod-<file name without .jpg>`.
+From the client's "New products to be added" list. Eighteen cards still show a "Photo to follow" tile and six use the client's own photos as stand-ins (`content/new-products.json` records which).
 
-| # | Product | Subject | Crop | File |
+**How to fill a slot:**
+1. Open its **search** link, logged in to the client's Freepik account. In the filters choose **Photo** and **Landscape**, and switch off **AI-generated**.
+2. Pick a photo that shows the product itself (the **What to look for** column), and use **Download**.
+3. Save it in `client-site/media-src/products/` under the name in the **File** column (replace the existing file for the six stand-ins). Any size; large originals are fine.
+4. Note its Freepik page address (or ID); the photo's source and licence are recorded with each product.
+
+Then everything else (resizing, WebP, the cards, alt text, the client review sheet, the checks) is a scripted step: `node scripts/media.mjs` and the product's `img` set to `prod-<file name without .jpg>`.
+
+### Required: the 18 products with no photo yet
+
+| # | Product | What to look for | File | Freepik |
 |---|---|---|---|---|
-| 28 | Ammonium Nitrate | White ammonium nitrate prills, close up | 4:3 | `ammonium-nitrate.jpg` |
-| 29 | Ammonium Sulphate | White ammonium sulphate crystals, close up | 4:3 | `ammonium-sulphate.jpg` |
-| 30 | Calcium Ammonium Nitrate (CAN) | Grey-white CAN granules, close up | 4:3 | `calcium-ammonium-nitrate-can.jpg` |
-| 31 | Monoammonium Phosphate (MAP) | Grey MAP granules, close up | 4:3 | `monoammonium-phosphate-map.jpg` |
-| 32 | Liquefied Natural Gas (LNG) | An LNG carrier at sea or at a terminal | 4:3 | `liquefied-natural-gas-lng.jpg` |
-| 33 | Liquefied Petroleum Gas (LPG) | LPG storage spheres at a terminal, or a gas carrier | 4:3 | `liquefied-petroleum-gas-lpg-propane-butane.jpg` |
-| 34 | Light & Heavy Crude Oil | A crude tanker at sea, or a pumpjack at dusk | 4:3 | `light-heavy-crude-oil.jpg` |
-| 35 | Gasoline (RON 91, 95, 98) | A refinery lit at night, or a fuel tank farm (no brand logos) | 4:3 | `gasoline-ron-91-95-98.jpg` |
-| 36 | Petroleum Coke (Petcoke) | A stockpile of black petroleum coke at a terminal | 4:3 | `petroleum-coke-petcoke.jpg` |
-| 37 | Naphtha | Refinery distillation columns or a cracker at dusk | 4:3 | `naphtha.jpg` |
-| 38 | Paraffin Wax | White paraffin wax slabs or pastilles, close up | 4:3 | `paraffin-wax.jpg` |
-| 39 | Kerosene | Fuel storage tanks or drums at a depot (no brand logos) | 4:3 | `kerosene.jpg` |
-| 40 | Aluminium Ingots | Stacks of aluminium ingots | 4:3 | `aluminium-ingots.jpg` |
-| 41 | Zinc Ingots | Stacks of zinc ingots | 4:3 | `zinc-ingots.jpg` |
-| 42 | Lead Ingots | Stacks of lead ingots | 4:3 | `lead-ingots.jpg` |
-| 43 | High Carbon Ferrochrome | Lumps of ferrochrome alloy, close up | 4:3 | `high-carbon-ferrochrome.jpg` |
-| 44 | Iron Ore | Iron ore fines, lump or pellets close up, or an iron ore mine | 4:3 | `iron-ore.jpg` |
-| 45 | Bauxite | Red bauxite ore close up, or a bauxite mine | 4:3 | `bauxite.jpg` |
-| 46 | Manganese Ore | Dark manganese ore lumps, close up | 4:3 | `manganese-ore.jpg` |
-| 47 | Metal Scrap | Sorted ferrous scrap at a scrap yard | 4:3 | `metal-scrap.jpg` |
-| 48 | Copper Millberry Scrap | Bright, bare copper wire scrap, close up | 4:3 | `copper-millberry-scrap.jpg` |
-| 49 | Aluminium Scrap | Baled aluminium scrap or extrusion offcuts | 4:3 | `aluminium-scrap.jpg` |
-| 50 | Brass Scrap | Yellow brass fittings and turnings | 4:3 | `brass-scrap.jpg` |
-| 51 | Lead-Acid Battery Scrap | Spent car batteries stacked at a recycling yard | 4:3 | `lead-acid-battery-scrap.jpg` |
+| 32 | Liquefied Natural Gas (LNG) | An LNG carrier (round or membrane tanks) at sea or at a terminal | `liquefied-natural-gas-lng.jpg` | [search](https://www.freepik.com/search?format=search&query=lng%20tanker%20ship&type=photo) |
+| 33 | Liquefied Petroleum Gas (LPG) | LPG storage spheres at a terminal, or an LPG carrier | `liquefied-petroleum-gas-lpg-propane-butane.jpg` | [search](https://www.freepik.com/search?format=search&query=lpg%20storage%20tanks&type=photo) |
+| 34 | Light & Heavy Crude Oil | A crude tanker at sea, or a pumpjack at dusk | `light-heavy-crude-oil.jpg` | [search](https://www.freepik.com/search?format=search&query=crude%20oil%20tanker%20ship&type=photo) |
+| 35 | Gasoline (RON 91, 95, 98) | A refinery lit at night, or a fuel tank farm; no brand logos | `gasoline-ron-91-95-98.jpg` | [search](https://www.freepik.com/search?format=search&query=oil%20refinery%20night&type=photo) |
+| 36 | Petroleum Coke (Petcoke) | Black, porous petroleum coke granules or a petcoke stockpile; **not coal** (coal is shinier and smoother) | `petroleum-coke-petcoke.jpg` | [search](https://www.freepik.com/search?format=search&query=petroleum%20coke&type=photo) |
+| 37 | Naphtha | Refinery distillation columns or a cracker at dusk | `naphtha.jpg` | [search](https://www.freepik.com/search?format=search&query=refinery%20distillation%20column&type=photo) |
+| 38 | Paraffin Wax | White paraffin wax slabs or pastilles, close up | `paraffin-wax.jpg` | [search](https://www.freepik.com/search?format=search&query=paraffin%20wax%20pellets&type=photo) |
+| 40 | Aluminium Ingots | Stacks of bright aluminium ingots | `aluminium-ingots.jpg` | [search](https://www.freepik.com/search?format=search&query=aluminum%20ingots&type=photo) |
+| 41 | Zinc Ingots | Stacks of grey zinc ingots | `zinc-ingots.jpg` | [search](https://www.freepik.com/search?format=search&query=zinc%20ingots&type=photo) |
+| 42 | Lead Ingots | Stacks of dull grey lead ingots | `lead-ingots.jpg` | [search](https://www.freepik.com/search?format=search&query=lead%20ingots&type=photo) |
+| 43 | High Carbon Ferrochrome | **Silvery-grey metallic lumps** of ferrochrome alloy, close up; not dark ore | `high-carbon-ferrochrome.jpg` | [search](https://www.freepik.com/search?format=search&query=ferrochrome&type=photo) |
+| 45 | Bauxite | Red-brown bauxite ore close up, or a bauxite mine | `bauxite.jpg` | [search](https://www.freepik.com/search?format=search&query=bauxite%20ore&type=photo) |
+| 46 | Manganese Ore | Dark, metallic-black manganese ore lumps, close up | `manganese-ore.jpg` | [search](https://www.freepik.com/search?format=search&query=manganese%20ore&type=photo) |
+| 47 | Metal Scrap | Sorted ferrous scrap at a scrap yard | `metal-scrap.jpg` | [search](https://www.freepik.com/search?format=search&query=scrap%20metal%20yard&type=photo) |
+| 48 | Copper Millberry Scrap | **Bright, bare copper wire** (no insulation, no tarnish), close up | `copper-millberry-scrap.jpg` | [search](https://www.freepik.com/search?format=search&query=copper%20wire%20scrap&type=photo) |
+| 49 | Aluminium Scrap | Baled aluminium scrap or extrusion offcuts | `aluminium-scrap.jpg` | [search](https://www.freepik.com/search?format=search&query=aluminum%20scrap&type=photo) |
+| 50 | Brass Scrap | Yellow brass fittings and turnings | `brass-scrap.jpg` | [search](https://www.freepik.com/search?format=search&query=brass%20scrap&type=photo) |
+| 51 | Lead-Acid Battery Scrap | **Whole spent car batteries** stacked at a recycling yard; not new batteries on a shelf | `lead-acid-battery-scrap.jpg` | [search](https://www.freepik.com/search?format=search&query=used%20car%20batteries%20recycling&type=photo) |
+
+### Recommended: replace the 6 stand-ins
+
+| # | Product | What to look for | File | Freepik | The stand-in now shows |
+|---|---|---|---|---|---|
+| 28 | Ammonium Nitrate | White ammonium nitrate prills, close up | `ammonium-nitrate.jpg` | [search](https://www.freepik.com/search?format=search&query=ammonium%20nitrate%20fertilizer&type=photo) | a urea warehouse, announced to screen readers as Ammonium Nitrate |
+| 29 | Ammonium Sulphate | White ammonium sulphate crystals, close up | `ammonium-sulphate.jpg` | [search](https://www.freepik.com/search?format=search&query=ammonium%20sulfate%20fertilizer&type=photo) | a urea photo |
+| 30 | Calcium Ammonium Nitrate (CAN) | Grey-white CAN granules, close up | `calcium-ammonium-nitrate-can.jpg` | [search](https://www.freepik.com/search?format=search&query=granular%20fertilizer%20close%20up&type=photo) | nearly the same photo as MAP |
+| 31 | Monoammonium Phosphate (MAP) | Grey MAP granules, close up | `monoammonium-phosphate-map.jpg` | [search](https://www.freepik.com/search?format=search&query=phosphate%20fertilizer%20granules&type=photo) | nearly the same photo as CAN |
+| 39 | Kerosene | Fuel storage tanks at a depot; no brand logos | `kerosene.jpg` | [search](https://www.freepik.com/search?format=search&query=fuel%20storage%20tanks&type=photo) | fuel drums like the Bitumen row's |
+| 44 | Iron Ore | Iron ore fines, lump or pellets close up | `iron-ore.jpg` | [search](https://www.freepik.com/search?format=search&query=iron%20ore%20pellets&type=photo) | the open-pit mine photo already used on Home |
 
 Check every pick before it goes in: petcoke, ferrochrome, millberry copper and battery scrap are often mislabelled on stock sites.
 

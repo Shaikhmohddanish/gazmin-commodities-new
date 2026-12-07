@@ -1,24 +1,35 @@
-/* The light GazMin Commodities WordPress theme (Astra child + Elementor), rebuilt as plain CSS.
- * Source of truth: `git -C .. show HEAD:themes/gazmin-commodities/style.css` (v2.0.0 with the Stage-1
- * fixes) and the rendered pages in ../verify/shots/light/. Values are the rendered ones where Elementor
- * overrode the theme (H2 sizes, button padding). Fixed on purpose (../verify/DEFECTS.md):
- * gold text darkened to pass 4.5:1 (D8, D11), form borders 3:1 and fields 44px (D8, D10), the footer
- * disclaimer readable (D8, D9), decorative footer glyphs hidden from assistive tech (D8), anchor jumps
- * clear the sticky header (D7), crop variants survive narrow screens (D1), and the menu button is navy
- * instead of Astra's default blue. Class names keep the theme's ga- prefix. */
+/* The dark-review GazMin Commodities WordPress theme (Astra child + Elementor, v4.0.1 "dark glass"), rebuilt as
+ * plain CSS. Source of truth: the theme in ../themes/gazmin-commodities/ (style.css; functions.php for the platinum
+ * logo filter, the glow layer and the map link), packaged as ../dist/gazmin-commodities-dark-review-4.0.1.zip; its
+ * pages as rendered in ../verify/shots/dark-review/; and sizes measured on its local preview where Elementor, Astra
+ * or WPForms override the stylesheet (header 103px, buttons 15px 30px with 3px corners, bold form labels, the phone
+ * menu). Not carried over: the real backdrop blur the theme allows on at most three panels above 1024px; every glass
+ * surface here is the theme's translucent fill, which is what it already shows on phones and tablets.
+ * Kept from the light build: fields at least 44px tall, anchors that clear the sticky header, and the hamburger as a
+ * 44px target at every width. Class names keep the theme's ga- prefix. */
 
 :root {
-  --ga-navy: #1e3264;
-  --ga-ink: #16203a;
-  --ga-gold: #dcb41e;
-  --ga-gold-2: #f0c93a;
-  /* Gold for text on white and the grey wash: the theme's #8f7009 measured 4.32:1 on #f4f6fa. */
-  --ga-gold-deep: #846707;
-  --ga-light: #f4f6fa;
+  /* Surfaces, deepest to lightest. Every text colour is certified against --ga-navy-brand, the lightest. */
+  --ga-navy-base: #0b1326;
+  --ga-navy-raised: #101a33;
+  --ga-navy-chrome: #16264c;
+  --ga-navy-brand: #1e3264;
+  --ga-heading: #eef3fb;   /* 11.12:1 */
+  --ga-text: #c6d0e4;      /*  7.99:1 */
+  --ga-text-dim: #9faecb;  /*  5.54:1 */
+  --ga-gold: #dcb41e;      /*  6.25:1 */
+  --ga-gold-2: #f0c93a;    /*  7.74:1 */
+  --ga-brass-deep: #b8900c; /* the button gradient's darkest stop */
+  --ga-btn-label: #0b1326; /*  6.19:1 on that stop; brand navy would be 4.15:1 and fail */
+  /* Glass: a translucent fill, a hairline edge and a lit top edge. */
+  --ga-glass: rgba(255, 255, 255, 0.055);
+  --ga-glass-2: rgba(255, 255, 255, 0.085);
+  --ga-glass-top: rgba(255, 255, 255, 0.22);
+  --ga-hairline: rgba(255, 255, 255, 0.14);   /* decorative edges only */
+  --ga-hairline-ui: rgba(255, 255, 255, 0.4); /* control edges: 3.32:1 even on the lightest surface */
   --ga-white: #ffffff;
-  --ga-grey: #3a3a3a;
   --ga-width: 1360px;
-  --ga-header-h: 117px;
+  --ga-header-h: 103px;
   --ga-anchor-offset: calc(var(--ga-header-h) + 12px);
   --ga-font-heading: var(--font-playfair), "Times New Roman", serif;
   --ga-font-body: var(--font-dm-sans), sans-serif;
@@ -27,30 +38,38 @@
 
 /* ---------- Base ---------- */
 
-html { scroll-behavior: smooth; scroll-padding-top: 0; }
+/* html holds the base colour, so overscroll and the space under a short page stay dark. */
+html { scroll-behavior: smooth; scroll-padding-top: 0; background-color: var(--ga-navy-base); color-scheme: dark; }
 html, body { overflow-x: clip; }
-body {
-  margin: 0;
-  background: var(--ga-white);
-  color: var(--ga-grey);
-  font-family: var(--ga-font-body);
-  font-size: 17px;
-  line-height: 1.8;
-  -webkit-font-smoothing: antialiased;
+/* A deep radial wash, so the base is not a flat slab. Fixed: it neither scrolls nor repaints. */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 14% -6%, rgba(42, 86, 168, 0.2), transparent 62%),
+    radial-gradient(900px 520px at 88% 8%, rgba(24, 108, 122, 0.14), transparent 60%),
+    radial-gradient(1200px 800px at 50% 108%, rgba(30, 50, 100, 0.34), transparent 66%);
 }
+/* No -webkit-font-smoothing: on macOS it thins light-on-dark text, and Playfair's hairlines can't spare it. */
+body { margin: 0; background: transparent; color: var(--ga-text); font-family: var(--ga-font-body); font-size: 17px; line-height: 1.8; }
+::selection { background: rgba(220, 180, 30, 0.3); color: var(--ga-heading); }
+/* A gold focus ring reads on all four surfaces. */
+:focus-visible { outline: 2px solid var(--ga-gold); outline-offset: 2px; }
 .ga-sec h1, .ga-sec h2, .ga-sec h3, .ga-sec h4, .ga-sec h5, .ga-sec h6 {
   margin: 0;
   font-family: var(--ga-font-heading);
   font-weight: 600;
   line-height: 1.28;
-  color: var(--ga-navy);
+  color: var(--ga-heading);
 }
 .ga-sec h2 { font-size: 40px; }
 .ga-sec h3 { font-size: 24px; }
 .ga-sec h4 { font-size: 22px; }
-.ga-sec a { color: var(--ga-gold-deep); }
-.ga-sec a:hover { color: var(--ga-navy); }
-.ga-sec :focus-visible, .ga-header :focus-visible, .ga-footer :focus-visible { outline: 2px solid var(--ga-navy); outline-offset: 2px; }
+.ga-sec a { color: var(--ga-gold); }
+.ga-sec a:hover { color: var(--ga-gold-2); }
 .skip {
   position: absolute;
   left: 16px;
@@ -61,11 +80,61 @@ body {
   min-height: 44px;
   padding: 8px 16px;
   background: var(--ga-gold);
-  color: var(--ga-navy);
+  color: var(--ga-btn-label);
   font-weight: 700;
   text-decoration: none;
 }
 .skip:focus-visible { top: 16px; }
+
+/* ---------- The drifting glow (functions.php puts .ga-glow first in <body>) ---------- */
+
+/* Three radial-gradient orbs, moved by transform only (a gradient rasterises once; a blur would repaint every
+   frame). Fixed and behind every section, above the html wash, so the translucent bands let them through. The
+   site's Pause motion switch stops them too; reduced motion and reduced transparency turn them off. */
+.ga-glow { pointer-events: none; }
+.ga-glow i {
+  position: fixed;
+  z-index: -1;
+  display: block;
+  border-radius: 50%;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  animation-play-state: var(--loop-state, running);
+}
+/* azure anchor */
+.ga-glow i:nth-child(1) {
+  left: -8vw;
+  top: 16vh;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle closest-side, rgba(58, 120, 224, 0.26), rgba(58, 120, 224, 0.11) 48%, rgba(58, 120, 224, 0) 72%);
+  animation-name: ga-drift-a;
+  animation-duration: 46s;
+}
+/* deep teal, for depth rather than colour */
+.ga-glow i:nth-child(2) {
+  right: -6vw;
+  top: 44vh;
+  width: 38vw;
+  height: 38vw;
+  background: radial-gradient(circle closest-side, rgba(22, 120, 134, 0.22), rgba(22, 120, 134, 0.09) 50%, rgba(22, 120, 134, 0) 74%);
+  animation-name: ga-drift-b;
+  animation-duration: 52s;
+}
+/* one trace of gold, capped at 0.10 so the page never turns amber */
+.ga-glow i:nth-child(3) {
+  left: 42vw;
+  top: 72vh;
+  width: 30vw;
+  height: 30vw;
+  background: radial-gradient(circle closest-side, rgba(220, 180, 30, 0.1), rgba(220, 180, 30, 0.04) 52%, rgba(220, 180, 30, 0) 76%);
+  animation-name: ga-drift-c;
+  animation-duration: 38s;
+}
+@keyframes ga-drift-a { to { transform: translate3d(8vw, 7vh, 0); } }
+@keyframes ga-drift-b { to { transform: translate3d(-7vw, -9vh, 0); } }
+@keyframes ga-drift-c { to { transform: translate3d(5vw, -6vh, 0); } }
 
 /* ---------- Layout: Elementor's boxed section, its columns and widgets ---------- */
 
@@ -73,18 +142,15 @@ body {
 .ga-row { display: flex; max-width: var(--ga-width); margin-inline: auto; }
 .ga-col { display: flex; flex-direction: column; justify-content: center; width: var(--w, 100%); min-width: 0; padding: 15px; }
 .ga-sec .ga-col > * + * { margin-top: 20px; }
-.ga-section-light { background-color: var(--ga-light); }
-.ga-section-dark { background-color: var(--ga-navy); }
-.ga-section-dark h1, .ga-section-dark h2, .ga-section-dark h3, .ga-section-dark h4 { color: var(--ga-white); }
-.ga-section-dark, .ga-section-dark p, .ga-section-dark li { color: #d9d9d9; }
-.ga-section-dark .ga-text { color: #dedede; }
-.ga-section-dark a { color: var(--ga-gold); }
-.ga-section-dark a:hover { color: var(--ga-gold-2); }
+/* The light design's band alternation survives as a step on the surface ladder. Both bands are translucent,
+   so the glow reads faintly through; sections without a band show the base itself. */
+.ga-section-light { background-color: rgba(16, 26, 51, 0.66); }
+.ga-section-dark { background-color: rgba(30, 50, 100, 0.72); }
 
 /* ---------- Widgets ---------- */
 
 .ga-sec .ga-eyebrow {
-  color: var(--ga-gold-deep);
+  color: var(--ga-gold);
   font-family: var(--ga-font-body);
   font-size: 13px;
   font-weight: 700;
@@ -92,35 +158,53 @@ body {
   line-height: 1.28;
   text-transform: uppercase;
 }
-.ga-section-dark .ga-eyebrow { color: var(--ga-gold); }
 .ga-center { text-align: center; }
 
 /* Elementor's divider: a 2px x 64px gold rule in 15px of space above and below. */
 .ga-divider { padding-block: 15px; }
 .ga-divider::before { content: ""; display: block; width: 64px; height: 2px; background: var(--ga-gold); }
 
-.ga-text { font-family: var(--ga-font-serif); font-size: 19px; line-height: 1.75; color: #1f1f1f; }
-.ga-text p { margin: 0 0 1.6em; text-align: justify; }
+.ga-text { font-family: var(--ga-font-serif); font-size: 19px; line-height: 1.75; color: var(--ga-text); }
+/* Left-aligned, not justified: on a dark ground justification's word gaps glow into rivers. Astra's 1.75em after each paragraph. */
+.ga-text p { margin: 0 0 1.75em; text-align: left; }
 .ga-text p[style*="text-align:center"], .ga-text p[style*="text-align: center"] { text-align: center; }
 
 .ga-btn-wrap { display: flex; }
+/* Brass rather than flat gold, with the deepest navy as the label. */
 .ga-btn {
   display: inline-block;
   padding: 15px 30px;
-  border-radius: 4px;
+  border-radius: 3px;
   background-color: var(--ga-gold);
-  color: var(--ga-navy);
+  background-image: linear-gradient(180deg, var(--ga-gold-2) 0%, var(--ga-gold) 55%, var(--ga-brass-deep) 100%);
+  color: var(--ga-btn-label);
   font: 500 16px / 1 var(--ga-font-body);
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: background-color 0.25s ease, transform 0.2s ease;
 }
-.ga-sec .ga-btn { color: var(--ga-navy); }
-.ga-sec .ga-btn:hover { background-color: var(--ga-navy); color: var(--ga-gold); transform: translateY(-1px); }
+.ga-sec .ga-btn { color: var(--ga-btn-label); }
+/* On hover it becomes an outlined glass button, so it needs a perceivable edge. */
+.ga-sec .ga-btn:hover {
+  background-image: none;
+  background-color: var(--ga-navy-brand);
+  color: var(--ga-gold);
+  box-shadow: inset 0 0 0 1px var(--ga-hairline-ui);
+  transform: translateY(-1px);
+}
 
-/* Photos: the parent site's big soft shadow and a fixed 4:3 crop that keeps rows aligned. */
-.ga-img img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.52); aspect-ratio: 4 / 3; object-fit: cover; }
-.ga-section-dark .ga-img img { box-shadow: 0 28px 55px rgba(0, 0, 0, 0.7); }
+/* Photos: a faint lit rim separates them from the dark page (a drop shadow alone would vanish), with a soft
+   shadow kept for depth, and the fixed 4:3 crop that keeps rows aligned. */
+.ga-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ga-hairline), 0 24px 50px rgba(0, 0, 0, 0.55);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.ga-section-dark .ga-img img { box-shadow: 0 0 0 1px var(--ga-hairline), 0 28px 55px rgba(0, 0, 0, 0.7); }
 .ga-img--wide img { aspect-ratio: 21 / 9; }
 .ga-img--closing img { aspect-ratio: 24 / 7; border-radius: 0; box-shadow: none; }
 .ga-img--portrait img { aspect-ratio: 3 / 4; max-width: 420px; margin-inline: auto; object-position: top center; }
@@ -131,33 +215,40 @@ body {
 .ga-sec .ga-col > .ga-anchor + * { margin-top: 0; }
 .ga-sec[id], .ga-product[id] { scroll-margin-top: var(--ga-anchor-offset); }
 
-/* ---------- Header: white, serif, sticky ---------- */
+/* ---------- Header: dark chrome, sticky ---------- */
 
+/* A near-opaque fill and a lit bottom edge (a dark drop shadow is invisible on a dark page); no backdrop blur,
+   which would re-capture the page on every scroll frame and trap the menu panel. */
 .ga-header {
   position: sticky;
   top: 0;
   z-index: 998;
-  background: var(--ga-white);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 6px 24px rgba(0, 0, 0, 0.04);
+  background-color: rgba(22, 38, 76, 0.92);
+  box-shadow: 0 1px 0 var(--ga-hairline), 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 .ga-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--ga-header-h); padding: 10px 36px; }
 .ga-logo { display: flex; align-items: center; gap: 16px; text-decoration: none; }
-.ga-logo-mark { display: block; width: auto; height: 62px; }
-.ga-logo-text { display: flex; flex-direction: column; padding-left: 16px; border-left: 1px solid rgba(30, 50, 100, 0.28); line-height: 1.05; }
-.ga-logo-name { font-family: var(--ga-font-heading); font-size: 30px; font-weight: 700; color: var(--ga-gold-deep); letter-spacing: 0.02em; }
-.ga-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: 0; padding: 0; list-style: none; }
+.ga-logo-mark { display: block; width: auto; height: 46px; }
+/* The official mark with its navy ink drawn in platinum on screen and its gold kept (the SVG filter in the
+   layout, from functions.php). Printing uses the original artwork. */
+@media screen { .ga-logo-mark { filter: url(#ga-logo-platinum); } }
+.ga-logo-filter { position: absolute; width: 0; height: 0; pointer-events: none; }
+.ga-logo-text { display: flex; flex-direction: column; padding-left: 16px; border-left: 1px solid var(--ga-hairline-ui); line-height: 1.05; }
+.ga-logo-name { font-family: var(--ga-font-heading); font-size: 26px; font-weight: 700; color: var(--ga-gold); letter-spacing: 0.02em; }
+.ga-nav ul { display: flex; justify-content: flex-end; margin: 0; padding: 0 8px; list-style: none; }
+/* The menu sits in a glass capsule. */
+@media (min-width: 922px) {
+  .ga-nav ul { border: 1px solid var(--ga-hairline); border-radius: 999px; background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+}
 .ga-nav a {
   display: block;
-  padding: 0 15px;
-  color: var(--ga-ink);
-  font-family: var(--ga-font-heading);
-  font-size: 16.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 44px;
+  padding: 0 11px;
+  color: var(--ga-text);
+  font: 500 14px / 80px var(--ga-font-body);
+  white-space: nowrap;
   text-decoration: none;
 }
-.ga-nav a:hover, .ga-nav a[aria-current="page"] { color: var(--ga-gold-deep); }
+.ga-nav a:hover, .ga-nav a[aria-current="page"] { color: var(--ga-gold); }
 .ga-menu-toggle {
   display: none;
   align-items: center;
@@ -167,42 +258,30 @@ body {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ga-ink);
+  color: var(--ga-heading);
   cursor: pointer;
 }
 .ga-menu-toggle svg { width: 26px; height: 26px; }
-.ga-menu-toggle:focus-visible { outline: 2px dotted var(--ga-ink); outline-offset: 2px; }
-.ga-mobile-menu { max-height: calc(100dvh - var(--ga-header-h)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid #eee; background: var(--ga-white); }
+.ga-menu-toggle[aria-expanded="true"] { color: var(--ga-gold); }
+.ga-mobile-menu { max-height: calc(100dvh - var(--ga-header-h)); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--ga-hairline); background: var(--ga-navy-chrome); }
 .ga-mobile-menu ul { margin: 0; padding: 0; list-style: none; }
 .ga-mobile-menu a {
   display: block;
-  padding: 23px 20px;
-  border-bottom: 1px solid #efefef;
-  color: var(--ga-ink);
-  font-family: var(--ga-font-heading);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 30px;
+  padding: 13px 20px;
+  background: var(--ga-navy-base);
+  color: var(--ga-text);
+  font: 500 14px / 42px var(--ga-font-body);
   text-decoration: none;
 }
-.ga-mobile-menu a[aria-current="page"] { background: #f0f5fa; color: var(--ga-gold-deep); }
-
-/* ---------- Inner-page banner ---------- */
-
-/* As in Elementor, the 54vh minimum is on the inner row, so the section's 90px padding comes on top of it. */
-.ga-hero-inner { isolation: isolate; overflow: hidden; background-color: #2b2b2b; } /* dark until the photo arrives */
-.ga-hero-inner > .ga-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.ga-hero-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, 0.5); }
-.ga-hero-inner .ga-row { align-items: center; min-height: 54vh; }
-.ga-sec .ga-hero-title { color: var(--ga-white); font-size: 52px; font-style: italic; text-align: center; text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55); }
-.ga-hero-sub { margin-bottom: 1.6em; color: #e8e8e8; font-family: var(--ga-font-serif); font-size: 19px; line-height: 1.75; text-align: center; }
+/* As rendered on the preview: no rules between the rows; the current page gold on the raised navy. */
+.ga-mobile-menu a[aria-current="page"] { background: var(--ga-navy-raised); color: var(--ga-gold); }
 
 /* ---------- Quote band ---------- */
 
 .ga-quote-band { isolation: isolate; overflow: hidden; }
 .ga-quote-band > .ga-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-/* Elementor's 0.72 black overlay, as a filter on the photo, so ::after stays free for the closing quote mark. */
-.ga-quote-band.has-photo > .ga-bg { filter: brightness(0.28); }
+/* The theme's navy duotone over the photo, instead of Elementor's flat black (black over warm photos goes muddy). */
+.ga-quote-band > .ga-overlay { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(145deg, rgba(11, 19, 38, 0.74), rgba(22, 38, 76, 0.68)); }
 .ga-quote-band .ga-text, .ga-quote-band .ga-text p {
   color: var(--ga-white);
   font-family: var(--ga-font-heading);
@@ -224,21 +303,31 @@ body {
 .ga-quote-band::before { content: "\201C"; left: 5%; top: 28px; }
 .ga-quote-band::after { content: "\201D"; right: 5%; bottom: 6px; }
 
-/* ---------- Cards ---------- */
+/* ---------- Cards: glass, in rows of equal height ---------- */
 
-.ga-card-row { align-items: flex-start; }
+.ga-card-row { align-items: stretch; gap: 20px; }
+.ga-card-row > .ga-card { flex: 1 1 0; width: auto; }
 .ga-card {
   position: relative;
   overflow: hidden;
   padding-bottom: 18px;
   border-top: 3px solid var(--ga-gold);
   border-radius: 8px;
-  background: var(--ga-white);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  background: var(--ga-glass);
+  box-shadow: inset 0 1px 0 var(--ga-glass-top), 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease;
 }
-/* The lift shadow is a pseudo-element faded with opacity, not a box-shadow transition (no per-frame paint). */
-.ga-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12); opacity: 0; transition: opacity 0.25s ease; }
+/* The hover lift: a brighter edge and fill on a pseudo-element, faded with opacity (no per-frame paint). */
+.ga-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ga-glass);
+  box-shadow: inset 0 0 0 1px var(--ga-hairline-ui), 0 22px 46px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
 .ga-card:hover { transform: translateY(-6px); }
 .ga-card:hover::after { opacity: 1; }
 .ga-col.ga-card { padding: 0 0 18px; justify-content: flex-start; }
@@ -246,131 +335,184 @@ body {
 .ga-card-photo img { display: block; width: 100%; height: 210px; object-fit: cover; border-radius: 8px 8px 0 0; }
 .ga-leader-card { padding-top: 26px !important; }
 .ga-leader-card .ga-card-photo img { width: 100%; max-width: 360px; height: auto; aspect-ratio: 3 / 4; margin-inline: auto; object-position: top center; }
-.ga-sec .ga-team-name { margin-top: 12px; color: #111; font-size: 22px; text-align: center; }
-.ga-team-role { margin: 20px 0 1.6em; color: #444; font-family: var(--ga-font-serif); font-size: 16px; line-height: 1.75; text-align: center; }
+.ga-sec .ga-team-name { margin-top: 12px; color: var(--ga-heading); font-size: 22px; text-align: center; }
+.ga-team-role { margin: 20px 0 1.75em; color: var(--ga-text-dim); font-family: var(--ga-font-serif); font-size: 16px; line-height: 1.75; text-align: center; }
 .ga-icon-box { padding: 4px 20px 0; text-align: center; }
-.ga-icon-box svg { display: inline-block; width: 50px; height: 50px; margin-bottom: 15px; color: #000; stroke-width: 2.25; }
+.ga-icon-box svg { display: inline-block; width: 50px; height: 50px; margin-bottom: 15px; color: var(--ga-gold); stroke-width: 2.25; }
 .ga-sec .ga-icon-box h4 { margin-bottom: 15px; font-size: 20px; }
-.ga-icon-box p { margin: 0; color: var(--ga-grey); font-size: 17px; line-height: 1.8; }
+.ga-icon-box p { margin: 0; color: var(--ga-text); font-size: 17px; line-height: 1.8; }
 
 /* ---------- Portraits, pillars and team cards (Corporate Profile) ---------- */
 
 .ga-portrait img { display: block; width: 300px; max-width: 100%; height: 300px; margin-inline: auto; border-radius: 50%; object-fit: cover; object-position: top center; box-shadow: 0 26px 50px rgba(0, 0, 0, 0.32); }
-.ga-sec .ga-role { color: #555; font-family: var(--ga-font-body); font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
-.ga-pillars-quote p { margin: 0 0 1.6em; color: #eee; font-family: var(--ga-font-serif); font-size: 21px; text-align: center; }
-.ga-pillars-star { display: flex; align-items: center; justify-content: center; gap: 20px; color: #fff; }
+.ga-sec .ga-role { color: var(--ga-text-dim); font-family: var(--ga-font-body); font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
+.ga-pillars-quote p { margin: 0 0 1.75em; color: var(--ga-heading); font-family: var(--ga-font-serif); font-size: 21px; text-align: center; }
+.ga-pillars-star { display: flex; align-items: center; justify-content: center; gap: 20px; color: var(--ga-white); }
 .ga-pillars-star::before, .ga-pillars-star::after { content: ""; width: min(340px, 34%); height: 1px; background: rgba(255, 255, 255, 0.65); }
 .ga-pillars-star svg { width: 16px; height: 16px; }
-.ga-team-card { width: 100%; max-width: 420px; margin-inline: auto; padding: 66px 48px; border-radius: 12px; background: var(--ga-white); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); }
+.ga-team-card {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 66px 48px;
+  border-radius: 12px;
+  background: var(--ga-glass-2);
+  box-shadow: inset 0 1px 0 var(--ga-glass-top), inset 0 0 0 1px var(--ga-hairline), 0 16px 36px rgba(0, 0, 0, 0.45);
+}
 .ga-team-card img { display: block; width: 150px; height: 150px; margin-inline: auto; border-radius: 50%; object-fit: cover; object-position: top center; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22); }
-.ga-section-dark .ga-team-card .ga-team-role { color: #444; }
-.ga-section-dark .ga-team-card h4 { color: #111; }
-.ga-pillars-note p { margin: 0 0 1.6em; color: #bdbdbd; font-size: 14px; text-align: center; }
+.ga-section-dark .ga-team-card .ga-team-role { color: var(--ga-text-dim); }
+.ga-section-dark .ga-team-card h4 { color: var(--ga-heading); }
+.ga-pillars-note p { margin: 0 0 1.75em; color: var(--ga-text-dim); font-size: 14px; text-align: center; }
 
 /* ---------- Business Verticals ---------- */
 
 .ga-anchor-nav { display: flex; flex-wrap: wrap; justify-content: center; }
+/* The chips are a text-editor widget on WordPress, so they are set in its Times. */
 .ga-anchor-nav a {
   display: inline-block;
   margin: 4px 6px;
   padding: 9px 20px;
   border: 1px solid var(--ga-gold);
   border-radius: 4px;
-  color: var(--ga-ink);
-  font-size: 13px;
+  background: var(--ga-glass);
+  color: var(--ga-text);
+  font: 400 13px / 1.75 var(--ga-font-serif);
   letter-spacing: 0.08em;
-  line-height: 1.8;
   text-transform: uppercase;
   text-decoration: none;
 }
-.ga-sec .ga-anchor-nav a { color: var(--ga-ink); }
-.ga-sec .ga-anchor-nav a:hover { background: var(--ga-gold); color: var(--ga-navy); }
+.ga-sec .ga-anchor-nav a { color: var(--ga-text); }
+.ga-sec .ga-anchor-nav a:hover { background: var(--ga-gold); color: var(--ga-btn-label); }
 .ga-sec .ga-cat-label {
   display: inline-block;
   align-self: flex-start;
   padding: 12px 28px;
   border-left: 6px solid var(--ga-gold);
-  background: var(--ga-white);
-  color: var(--ga-navy);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: var(--ga-glass-2);
+  color: var(--ga-heading);
+  box-shadow: inset 0 1px 0 var(--ga-glass-top), 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* New products: white cards with the theme's gold top border, under each category's rows. Four to a row on
+/* New products: glass cards with the theme's gold top edge, under each category's rows. Four to a row on
    desktop, two below 1150px: every category has 4, 8 or 12 new products, so no row is left half empty. */
 .ga-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: var(--ga-width); margin-inline: auto; padding: 15px; }
 .ga-product { display: flex; flex-direction: column; }
-.ga-product .ga-product-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px 8px 0 0; background: var(--ga-light); }
+.ga-product .ga-product-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px 8px 0 0; background: var(--ga-navy-raised); }
 .ga-product .ga-product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* No photo yet: a marked placeholder in the brand's own colours. */
-.ga-product .ga-product-photo--empty { display: grid; place-items: center; align-content: center; gap: 10px; background: linear-gradient(160deg, #24396f, var(--ga-navy)); color: var(--ga-gold); }
+.ga-product .ga-product-photo--empty { display: grid; place-items: center; align-content: center; gap: 10px; background: linear-gradient(160deg, #24396f, var(--ga-navy-brand)); color: var(--ga-gold); }
 .ga-product-photo--empty svg { width: 46px; height: 46px; }
-.ga-product-photo--empty span { color: #d9d9d9; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ga-product-photo--empty span { color: var(--ga-text); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 .ga-product-body { display: grid; gap: 8px; padding: 22px 24px 8px; }
 .ga-sec .ga-product h3 { font-size: 22px; line-height: 1.28; }
-.ga-product h3 small { display: block; margin-top: 2px; color: #555; font-family: var(--ga-font-body); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
-.ga-product p { margin: 0; color: var(--ga-grey); font-size: 16.5px; line-height: 1.7; }
+.ga-product h3 small { display: block; margin-top: 2px; color: var(--ga-text-dim); font-family: var(--ga-font-body); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
+.ga-product p { margin: 0; color: var(--ga-text); font-size: 16.5px; line-height: 1.7; }
 
 /* ---------- Contact form (WPForms Lite look) ---------- */
 
-/* WPForms' container margins and field padding, measured on the WordPress Contact page. */
-.ga-form { display: grid; gap: 24px; max-width: 100%; margin: 44px 0 47px; }
-.ga-field { display: grid; gap: 6px; }
-.ga-label { color: var(--ga-ink); font-family: var(--ga-font-body); font-size: 16px; font-weight: 700; line-height: 1.3; }
-.ga-req { color: #d63637; font-weight: 400; }
+/* WPForms' rhythm, measured on the dark Contact page at every width: 24px around the form, each field a block
+   padded 15px top and bottom with its label 15px above the input, and the button 10px under the last field. */
+.ga-form { display: grid; max-width: 100%; margin: 24px 0; }
+.ga-sec .ga-col > .ga-form { margin-block: 44px 24px; } /* Elementor's 20px widget gap plus WPForms' 24px */
+.ga-field { display: grid; gap: 15px; padding: 15px 0; }
+.ga-label { color: var(--ga-text); font-family: var(--ga-font-body); font-size: 16px; font-weight: 700; line-height: 19px; }
+.ga-req { color: var(--ga-gold-2); font-weight: 400; }
+/* A field edge is a control boundary: 0.40 white holds 3:1 on every surface. WPForms keeps "medium" fields at
+   60% down to 600px. */
 .ga-field input, .ga-field textarea {
   box-sizing: border-box;
   width: 60%;
   min-height: 44px;
   padding: 12px 14px;
-  border: 1px solid #8f8f8f;
+  border: 1px solid var(--ga-hairline-ui);
   border-radius: 3px;
-  background: var(--ga-white);
-  color: #1f1f1f;
+  background: rgba(11, 19, 38, 0.55);
+  color: var(--ga-heading);
   font: 400 16px / 18px var(--ga-font-body);
 }
-.ga-field textarea { width: 100%; height: 120px; resize: vertical; }
-fieldset.ga-field { min-width: 0; margin: 0; padding: 0; border: 0; }
-fieldset.ga-field legend { margin-bottom: 6px; padding: 0; }
-.ga-field input::placeholder, .ga-field textarea::placeholder { color: #767676; }
-.ga-field input:focus, .ga-field textarea:focus { border-color: var(--ga-gold); outline: 2px solid var(--ga-gold); outline-offset: 0; }
-.ga-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 60%; }
-.ga-name-row label { display: grid; gap: 4px; }
+.ga-field textarea { width: 100%; height: 120px; padding: 14px; line-height: 1.3; resize: vertical; }
+/* A floated legend is an ordinary box, so it takes the field's padding like the other labels. */
+fieldset.ga-field { display: block; min-width: 0; margin: 0; padding: 15px 0; border: 0; }
+fieldset.ga-field legend { float: left; width: 100%; margin: 0 0 15px; padding: 0; }
+.ga-field input::placeholder, .ga-field textarea::placeholder { color: var(--ga-text-dim); opacity: 1; }
+.ga-field input:focus, .ga-field textarea:focus { border-color: var(--ga-gold); box-shadow: 0 0 0 3px rgba(220, 180, 30, 0.22); outline: none; }
+/* Chrome paints autofilled fields pale yellow whatever their background; a large inset shadow overrides it. */
+.ga-field input:-webkit-autofill, .ga-field input:-webkit-autofill:hover, .ga-field input:-webkit-autofill:focus, .ga-field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ga-heading);
+  -webkit-box-shadow: 0 0 0 1000px #121d38 inset;
+  caret-color: var(--ga-heading);
+}
+.ga-name-row { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 60%; }
+.ga-name-row label { display: grid; gap: 5px; }
 .ga-name-row input { width: 100%; }
-.ga-sublabel { color: #555; font-size: 14px; }
+.ga-sublabel { color: var(--ga-text-dim); font-size: 14px; line-height: 17px; }
 .ga-submit {
   justify-self: start;
   min-height: 44px;
+  margin-top: 10px;
   padding: 10px 15px;
   border: 0;
-  border-radius: 4px;
-  background: var(--ga-gold);
-  color: var(--ga-navy);
+  border-radius: 3px;
+  background-color: var(--ga-gold);
+  background-image: linear-gradient(180deg, var(--ga-gold-2) 0%, var(--ga-gold) 55%, var(--ga-brass-deep) 100%);
+  color: var(--ga-btn-label);
   font: 500 17px / 1.3 var(--ga-font-body);
   cursor: pointer;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.25s ease, transform 0.2s ease;
 }
-.ga-submit:hover { background: var(--ga-navy); color: var(--ga-gold); }
+.ga-submit:hover { background-image: none; background-color: var(--ga-navy-brand); color: var(--ga-gold); box-shadow: inset 0 0 0 1px var(--ga-hairline-ui); transform: translateY(-1px); }
 .ga-submit[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+/* The result line and the no-script notes: the theme's confirmation panel. */
+.ga-form-status, .form__note {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--ga-hairline-ui);
+  border-left: 4px solid var(--ga-gold);
+  border-radius: 8px;
+  background: var(--ga-glass-2);
+  color: var(--ga-text);
+  font-size: 16px;
+}
 .ga-form-status:empty { padding: 0; border: 0; }
-.ga-form-status, .form__note { margin: 0; padding: 16px 20px; border-left: 4px solid var(--ga-gold); background: var(--ga-light); color: #1f1f1f; font-size: 16px; }
+.ga-form-status:not(:empty) { margin-top: 15px; }
 .form__note { display: none; scroll-margin-top: var(--ga-anchor-offset); }
 .form__note:target { display: block; }
 .form__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; visibility: hidden; }
 
 /* ---------- Map ---------- */
 
-.ga-map iframe { display: block; width: 100%; height: 460px; border: 0; border-radius: 8px; box-shadow: 0 28px 55px rgba(0, 0, 0, 0.5), 0 10px 22px rgba(0, 0, 0, 0.3); }
+/* Google's own colours, knocked back by saturation only (never blur, invert or dim: that would alter the
+   attribution), mounted in a glass mat, with the theme's link to the full map. 460px tall at every width, as
+   Elementor's own map setting renders it (it outranks the theme's 320px rule for tablets). */
+.ga-map { position: relative; padding: 10px; border-radius: 12px; background: var(--ga-glass); box-shadow: inset 0 1px 0 var(--ga-glass-top), inset 0 0 0 1px var(--ga-hairline); }
+.ga-map iframe { display: block; width: 100%; height: 460px; border: 0; border-radius: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); filter: saturate(0.76); }
+.ga-sec .ga-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 14px 24px;
+  border: 1px solid var(--ga-hairline-ui);
+  border-radius: 6px;
+  background: rgba(11, 19, 38, 0.65);
+  color: var(--ga-heading);
+  font: 500 15px / 1.5 var(--ga-font-body);
+  text-decoration: none;
+}
+.ga-sec .ga-map-link:hover { color: var(--ga-gold-2); background: var(--ga-navy-chrome); }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: dark chrome ---------- */
 
-.ga-footer { padding: 70px 0 0; border-top: 1px solid #ddd; background: #ececec; color: #1f1f1f; font-size: 15.5px; }
+.ga-footer { padding: 70px 0 0; border-top: 1px solid var(--ga-hairline); background: var(--ga-navy-chrome); color: var(--ga-text); font-size: 15.5px; }
 .ga-footer-inner { display: grid; grid-template-columns: 1.4fr 0.8fr 1.1fr; gap: 56px; align-items: start; max-width: var(--ga-width); margin: 0 auto; padding: 0 28px; }
-.ga-footer h4 { margin: 0 0 8px; color: var(--ga-navy); font-family: var(--ga-font-heading); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.28; }
+.ga-footer h4 { margin: 0 0 8px; color: var(--ga-heading); font-family: var(--ga-font-heading); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.28; }
 .ga-footer h4::after { content: ""; display: block; width: 150px; height: 3px; margin-top: 10px; background: linear-gradient(to right, var(--ga-gold) 42%, transparent 42%, transparent 58%, var(--ga-gold) 58%); }
-.ga-footer a { color: #1f1f1f; text-decoration: none; }
-.ga-footer a:hover { color: var(--ga-gold-deep); }
-.ga-footer .ga-logo-mark { height: 68px; }
-.ga-footer-blurb { max-width: 420px; margin: 18px 0 0; color: #333; font-family: var(--ga-font-serif); font-size: 16.5px; line-height: 1.8; }
+.ga-footer a { color: var(--ga-text); text-decoration: none; }
+.ga-footer a:hover { color: var(--ga-gold); }
+.ga-footer .ga-logo-mark { height: 54px; }
+.ga-footer-blurb { max-width: 420px; margin: 18px 0 0; color: var(--ga-text); font-family: var(--ga-font-serif); font-size: 16.5px; line-height: 1.8; }
 .ga-footer ul { margin: 14px 0 0; padding: 0; list-style: none; }
 .ga-footer ul li { margin-bottom: 12px; }
 .ga-footer-menu a { font-family: var(--ga-font-serif); font-size: 17px; }
@@ -381,9 +523,10 @@ fieldset.ga-field legend { margin-bottom: 6px; padding: 0; }
 .ga-ico--pin::before { content: "\26B2" / ""; }
 .ga-ico--phone::before { content: "\260F" / ""; }
 .ga-ico--mail::before { content: "\2709" / ""; }
-.ga-footer-disclaimer { max-width: var(--ga-width); margin: 44px auto 0; padding: 26px 28px; border-top: 1px solid #d5d5d5; color: #666; font-size: 11.5px; line-height: 1.7; }
-.ga-footer-disclaimer strong { color: #555; }
-.ga-footer-bottom { padding: 16px 24px; background: var(--ga-navy); color: #e8ecf5; font-size: 14px; text-align: center; }
+/* The legal text at 14px and 5.54:1. */
+.ga-footer-disclaimer { max-width: var(--ga-width); margin: 44px auto 0; padding: 26px 28px; border-top: 1px solid var(--ga-hairline); color: var(--ga-text-dim); font-size: 14px; line-height: 1.7; }
+.ga-footer-disclaimer strong { color: var(--ga-text); }
+.ga-footer-bottom { padding: 16px 24px; background: var(--ga-navy-base); color: var(--ga-text); font-size: 14px; text-align: center; }
 .ga-footer-bottom span { color: var(--ga-gold); font-weight: 600; }
 
 /* ---------- WhatsApp float ---------- */
@@ -408,9 +551,10 @@ fieldset.ga-field legend { margin-bottom: 6px; padding: 0; }
 
 /* ---------- Entrance motion (Elementor's fadeInUp on headings, fadeIn on photos) ---------- */
 
+/* Half Elementor's 1–1.2 s, so a block is in place as you scroll to it rather than arriving after you. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal="fade"] { transform: none; transition: opacity 1.2s ease; }
-  .js [data-reveal="up"] { transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+  .js [data-reveal="fade"] { transform: none; transition: opacity 0.6s ease; }
+  .js [data-reveal="up"] { transform: translateY(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .js [data-reveal].is-in { transform: none; }
 }
 
@@ -419,77 +563,94 @@ fieldset.ga-field legend { margin-bottom: 6px; padding: 0; }
 @media (max-width: 1150px) {
   .ga-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ga-header__bar { padding-inline: 20px; }
-  .ga-nav a { padding: 0 10px; font-size: 15px; }
-  .ga-logo-mark { height: 50px; }
-  .ga-logo-name { font-size: 24px; }
+  .ga-header .ga-logo { gap: 10px; }
+  .ga-header .ga-logo-mark { height: 36px; }
+  .ga-header .ga-logo-text { padding-left: 10px; }
+  .ga-header .ga-logo-name { font-size: 21px; }
+  .ga-nav a { padding: 0 7px; font-size: 13px; }
 }
 
 @media (max-width: 921px) {
-  :root { --ga-header-h: 88px; }
+  :root { --ga-header-h: 93px; }
   .ga-header__bar { padding-inline: 16px; }
   .ga-nav { display: none; }
   .ga-menu-toggle { display: inline-flex; }
-  .ga-logo-mark { height: 38px; }
-  .ga-logo-text { padding-left: 10px; }
-  .ga-logo-name { font-size: 19px; white-space: nowrap; }
+  .ga-header .ga-logo-mark { height: 38px; }
+  /* The wordmark shrinks in the footer too, as on WordPress (its footer mark keeps 54px). */
+  .ga-logo-name, .ga-header .ga-logo-name { font-size: 19px; white-space: nowrap; }
+  .ga-logo-text, .ga-header .ga-logo-text { padding-left: 10px; }
   .ga-img:not(.ga-img--wide):not(.ga-img--closing):not(.ga-img--portrait) img { aspect-ratio: 16 / 10; }
   .ga-portrait img { width: 210px; height: 210px; }
   .ga-quote-band::before, .ga-quote-band::after { font-size: 80px; }
   .ga-sec h2 { font-size: 30px; }
+  .ga-sec h3, .ga-sec .ga-icon-box h4 { font-size: 18.24px; } /* Astra's tablet size for content and icon-box titles */
   .ga-footer-inner { grid-template-columns: 1fr; gap: 34px; }
-  .ga-hero-inner .ga-row { min-height: 44vh; }
-  .ga-sec .ga-hero-title { font-size: 32px; }
   .ga-quote-band .ga-text, .ga-quote-band .ga-text p { font-size: 22px; }
-  .ga-map iframe { height: 320px; }
-  .ga-field input, .ga-name-row { width: 100%; }
 }
 
 @media (min-width: 922px) { .ga-mobile-menu { display: none; } }
 
+@media (max-width: 600px) {
+  .ga-field input, .ga-name-row { width: 100%; }
+}
+
 /* ---------- Phones (<=767px) ---------- */
 
 @media (max-width: 767px) {
+  :root { --ga-header-h: 99px; --ga-anchor-offset: calc(var(--ga-header-h) + 76px); }
   body { font-size: 16px; }
   .ga-text { font-size: 16.5px; line-height: 1.65; }
-  .ga-text p { text-align: left; }
   .ga-sec .ga-eyebrow { font-size: 14px; }
+  .ga-icon-box p { font-size: 16px; }
   .ga-anchor-nav a { font-size: 14px; }
   .ga-footer, .ga-footer-menu a, .ga-footer-contact { font-size: 15px; }
-  .ga-footer-disclaimer { font-size: 14px; }
   .ga-sec h2 { font-size: 26px; }
   .ga-sec .ga-cat-label { padding: 9px 18px; }
-  .ga-sec .ga-hero-title { font-size: 28px; }
+  .ga-glow i:nth-child(3) { display: none; }
 
   /* Shorter pages, and every collapsed row reads image first, then copy. */
   .ga-sec { padding-top: 44px; padding-bottom: 44px; }
-  .ga-sec .ga-col > * + * { margin-top: 16px; }
   .ga-row { flex-wrap: wrap; }
   .ga-col { width: 100%; order: 2; }
   .ga-col:has(.ga-img) { order: 1; }
+  .ga-card-row > .ga-card { flex: 0 0 100%; }
   .ga-footer { padding-top: 48px; }
 
   /* A contact link that starts its own line is a tap target. */
   .ga-text p > br + a[href^="tel:"], .ga-text p > br + a[href^="mailto:"] { display: inline-block; min-height: 44px; padding: 13px 0; }
-  .ga-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .ga-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 24px; font-size: 14.592px; }
   .ga-footer-menu a { display: block; padding: 13px 0; }
   .ga-footer-contact a { display: inline-block; padding: 13px 0; }
   .ga-logo { min-height: 44px; padding: 4px 0; }
   .ga-footer ul li { margin-bottom: 2px; }
   .ga-whatsapp { right: 14px; bottom: 14px; width: 50px; height: 50px; }
   .ga-whatsapp svg { width: 26px; height: 26px; }
+  .ga-sec .ga-map-link { width: 100%; }
 
   /* The category chips scroll sideways and stay in reach under the header. */
-  .ga-sec:has(.ga-anchor-nav) { position: sticky; top: var(--ga-header-h); z-index: 90; padding: 9px 12px; background: var(--ga-white); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+  .ga-sec:has(.ga-anchor-nav) { position: sticky; top: var(--ga-header-h); z-index: 90; padding: 9px 12px; background: rgba(22, 38, 76, 0.94); box-shadow: 0 1px 0 var(--ga-hairline), 0 8px 20px rgba(0, 0, 0, 0.5); }
   .ga-sec:has(.ga-anchor-nav) .ga-col { padding: 0; }
   .ga-anchor-nav { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
   .ga-anchor-nav a { flex: 0 0 auto; margin: 0; padding: 10px 16px; }
-  :root { --ga-anchor-offset: calc(var(--ga-header-h) + 76px); }
 
   .ga-products { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------- Preferences and print ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ga-card, .ga-card::after, .ga-btn, .ga-whatsapp { transition: none; }
+  .ga-card, .ga-card::after, .ga-btn, .ga-submit, .ga-whatsapp { transition: none; }
   .ga-card:hover { transform: none; }
+  .ga-glow i { animation: none !important; }
+}
+/* Reduced transparency: near-opaque panels, and no glow behind them. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --ga-glass: rgba(22, 38, 76, 0.96); --ga-glass-2: rgba(30, 50, 100, 0.96); }
+  .ga-glow { display: none; }
+}
+@media print {
+  html, body, .ga-section-light, .ga-section-dark, .ga-footer { background: #fff !important; color: #111 !important; }
+  html::before, .ga-glow, .ga-header, .ga-whatsapp, .ga-map, .ga-footer-menu, .hero__foot { display: none !important; }
+  .ga-sec *, .ga-footer * { color: #111 !important; text-shadow: none !important; box-shadow: none !important; }
 }

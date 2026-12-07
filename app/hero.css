@@ -1,12 +1,13 @@
-/* The Home hero and its ticker, transplanted from the demo site (gazmin-wordpress/site,
- * app/globals.css and app/base.css, HEAD 1d6610c). Rules are copied as they were; what changed:
+/* The heroes and the Home ticker, transplanted from the demo site (gazmin-wordpress/site,
+ * app/globals.css and app/base.css, HEAD 1d6610c): the Home hero, and the inner pages' page hero with
+ * the Business Verticals photo wall. Rules are copied as they were; what changed:
  * - generic classes (.container, .btn, .glass, .w, .dust, .spotlight, headings) are scoped under
- *   :where(.home-hero) so they never reach the WordPress-style pages; :where() adds no specificity,
+ *   :where(.home-hero, .page-hero) so they never reach the WordPress-style sections; :where() adds no specificity,
  *   so the rules still win and lose against each other exactly as they did in the demo;
- * - the hero sits under the white header instead of behind a floating one, so it is the screen
- *   minus the header tall, with less top padding;
- * - it carries its own night-navy ground and the demo's three blooms (they were on body::before),
- *   so its fading foot still lands on navy; the ticker closes it on the same navy.
+ * - the heroes sit under the header instead of behind a floating one, so each is the demo's height
+ *   less the header, with less top padding;
+ * - the heroes let the page's own ground show through (the dark theme's base, wash and glow), so a fading foot
+ *   lands on exactly what lies below; Home keeps the demo's three blooms (they were on body::before) over it.
  * State, keyframes, reveal and the motion switch stay global: the rest of the site uses them too. */
 
 /* ---------- Global state ---------- */
@@ -35,26 +36,33 @@
 @keyframes glint { 0%, 30% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
 @keyframes pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(4); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes m3d-drift { to { transform: translateY(-50%); } }
 
 /* ---------- The hero's ground and type (from the demo's base.css) ---------- */
 
-.home-hero {
+.home-hero,
+.page-hero {
   --font-display: var(--font-league-spartan), ui-sans-serif, system-ui, sans-serif;
-  background:
-    radial-gradient(38% 30% at 14% 10%, var(--color-bloom-gold), transparent 72%),
-    radial-gradient(40% 36% at 88% 78%, var(--color-bloom-navy), transparent 74%),
-    radial-gradient(30% 26% at 70% 26%, var(--color-bloom-gold-2), transparent 70%),
-    var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-md);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-:where(.home-hero) ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
-:where(.home-hero) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-:where(.home-hero) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-:where(.home-hero) h1 {
+/* Both heroes are see-through: the page's own ground (the dark theme's base, wash and glow) shows under them, so
+   a fading foot meets exactly what lies below. Home adds the demo's three blooms, which end on the ticker's lower
+   border; on an inner hero a bloom would be cut off along its bottom edge, so they have the page's ground alone. */
+.home-hero {
+  background:
+    radial-gradient(38% 30% at 14% 10%, var(--color-bloom-gold), transparent 72%),
+    radial-gradient(40% 36% at 88% 78%, var(--color-bloom-navy), transparent 74%),
+    radial-gradient(30% 26% at 70% 26%, var(--color-bloom-gold-2), transparent 70%);
+}
+:where(.home-hero, .page-hero) ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:where(.home-hero, .page-hero) :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:where(.home-hero, .page-hero) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+:where(.home-hero, .page-hero) h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
@@ -64,11 +72,11 @@
   min-width: 0;
   text-wrap: balance;
 }
-:where(.home-hero) p { margin: 0; text-wrap: pretty; }
-:where(.home-hero) .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+:where(.home-hero, .page-hero) p { margin: 0; text-wrap: pretty; }
+:where(.home-hero, .page-hero) .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
 
 /* Glass: an ivory fill brighter at the top, a hairline edge and a top highlight. */
-:where(.home-hero) .glass {
+:where(.home-hero, .page-hero) .glass {
   background: linear-gradient(180deg, var(--color-glass-sheen), transparent 42%), var(--color-glass);
   border: 1px solid var(--color-glass-edge);
   border-radius: var(--radius-card);
@@ -77,7 +85,7 @@
 
 /* ---------- Controls ---------- */
 
-:where(.home-hero) .btn {
+:where(.home-hero, .page-hero) .btn {
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -95,16 +103,14 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  translate: var(--pull-x, 0px) var(--pull-y, 0px);
   transition:
     background-color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out),
     box-shadow var(--dur-long) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out),
-    translate 0.35s var(--ease-out);
+    transform var(--dur-micro) var(--ease-out);
 }
 /* A sheen crosses the button on hover. */
-:where(.home-hero) .btn::after {
+:where(.home-hero, .page-hero) .btn::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -114,20 +120,20 @@
   transition: transform 0.8s var(--ease-out);
   pointer-events: none;
 }
-:where(.home-hero) .btn:hover::after { transform: translateX(120%); }
-:where(.home-hero) .btn:hover { background: var(--color-gold-hi); border-color: var(--color-gold-hi); box-shadow: 0 12px 36px -14px var(--color-accent); }
-:where(.home-hero) .btn:active { transform: translateY(1px); }
-:where(.home-hero) .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-:where(.home-hero) .btn--quiet { background: transparent; border-color: var(--color-edge); color: var(--color-ink); }
-:where(.home-hero) .btn--quiet:hover { background: var(--color-glass); border-color: var(--color-ink-2); box-shadow: none; }
+:where(.home-hero, .page-hero) .btn:hover::after { transform: translateX(120%); }
+:where(.home-hero, .page-hero) .btn:hover { background: var(--color-gold-hi); border-color: var(--color-gold-hi); box-shadow: 0 12px 36px -14px var(--color-accent); }
+:where(.home-hero, .page-hero) .btn:active { transform: translateY(1px); }
+:where(.home-hero, .page-hero) .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+:where(.home-hero, .page-hero) .btn--quiet { background: transparent; border-color: var(--color-edge); color: var(--color-ink); }
+:where(.home-hero, .page-hero) .btn--quiet:hover { background: var(--color-glass); border-color: var(--color-ink-2); box-shadow: none; }
 
 /* ---------- Light effects ---------- */
 
 /* Words of the title rise one after another, out of a soft blur. */
-:where(.home-hero) .w { display: inline-block; animation: rise 0.9s var(--ease-out) both; animation-delay: calc(var(--w, 0) * 70ms + 100ms); }
+:where(.home-hero, .page-hero) .w { display: inline-block; animation: rise 0.9s var(--ease-out) both; animation-delay: calc(var(--w, 0) * 70ms + 100ms); }
 
 /* A beam of gold light sweeps in from the top-left once, then holds. */
-:where(.home-hero) .spotlight {
+:where(.home-hero, .page-hero) .spotlight {
   position: absolute;
   z-index: -1;
   top: -38%;
@@ -141,8 +147,8 @@
 }
 
 /* Gold motes drifting up through the light. */
-:where(.home-hero) .dust { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
-:where(.home-hero) .dust span {
+:where(.home-hero, .page-hero) .dust { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+:where(.home-hero, .page-hero) .dust span {
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -178,7 +184,7 @@
     var(--color-veil);
 }
 /* The picture and its scrim fade out at the foot, so the hero melts into its navy ground. */
-.hero__media, .hero::before {
+.hero__media, .hero::before, .page-hero__media, .page-hero::before {
   -webkit-mask: linear-gradient(180deg, var(--color-ink) 60%, transparent);
   mask: linear-gradient(180deg, var(--color-ink) 60%, transparent);
 }
@@ -234,6 +240,58 @@
 .loop-toggle svg { width: 16px; height: 16px; }
 html:not(.js) .loop-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { .loop-toggle { display: none; } }
+
+/* ---------- Inner pages: the page hero (components/page-hero.tsx) ---------- */
+
+/* Inner pages open on the same light: the photo under the scrim, beam, motes, rising title. As on Home it sits
+   under the header, so it is the demo's height less the header, with less top padding; and its photo only
+   fades in, without the demo's zoom (the client asked for no magnifying effects). */
+.page-hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: calc(min(84svh, 820px) - var(--ga-header-h));
+  isolation: isolate;
+  overflow: clip;
+}
+.page-hero__media { position: absolute; inset: 0; z-index: -3; }
+.page-hero__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) contrast(1.05); animation: fade-in 1.4s var(--ease-out) both; }
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 28%, transparent 88%),
+    var(--color-veil);
+}
+.page-hero__content { display: grid; justify-items: start; gap: var(--space-lg); padding-block: var(--space-3xl); }
+.page-hero h1 { max-width: 16ch; font-size: var(--text-display); line-height: 1.02; }
+.page-hero__sub { max-width: 44ch; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; animation: settle 0.8s var(--ease-out) 0.5s both; }
+.page-hero__sub svg { display: inline-block; width: 0.55em; height: 0.55em; margin-inline: 0.35em; vertical-align: 0.1em; color: var(--color-accent); }
+.page-hero__actions { margin-top: var(--space-xs); animation: settle 0.8s var(--ease-out) 0.65s both; }
+.page-hero__foot .container { display: flex; justify-content: flex-end; }
+/* Over the photo wall the title block centres on the wall instead of resting on the floor. */
+.page-hero--wall { align-items: center; }
+.page-hero--wall .page-hero__content { padding-block: var(--space-2xl) var(--space-3xl); }
+
+/* Business Verticals: Aceternity UI's 3D Marquee, every commodity photo on a tilted wall drifting in columns. */
+.m3d { position: absolute; inset: 0; overflow: clip; }
+.m3d__plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: max(80%, 980px);
+  transform: translate(-16%, -56%) rotateX(52deg) rotateZ(-40deg);
+  transform-style: preserve-3d;
+}
+.m3d__col { display: grid; gap: var(--space-lg); padding-bottom: var(--space-lg); animation: m3d-drift 50s linear infinite; animation-play-state: var(--loop-state, running); }
+.m3d__col--rev { animation-direction: reverse; animation-duration: 62s; }
+.m3d__tile { position: relative; aspect-ratio: 4 / 3; overflow: clip; border: 1px solid var(--color-glass-edge); border-radius: var(--radius-inner); background: var(--color-paper-2); }
+.m3d__tile > img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9); }
 
 /* ---------- Trade map: the signature ---------- */
 
@@ -344,46 +402,6 @@ html:not(.js) .loop-toggle { display: none; }
 .marquee__row--rev li { color: var(--color-muted); }
 .marquee li svg { width: 18px; height: 18px; color: var(--color-accent); }
 
-/* ---------- The desktop cursor (inside the hero only, components/cursor.tsx) ---------- */
-
-/* The normal cursor always stays. A small gold dot rides on it; over the headline the dot swells into an
-   ivory disc that inverts the letters beneath (difference blend). Fine pointers without reduced motion only. */
-.cursor { position: fixed; inset: 0 auto auto 0; z-index: var(--z-tooltip); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
-/* The blend sits on the layer itself: a fixed layer is its own stacking context. */
-.cursor--disc { display: none; mix-blend-mode: difference; }
-.cursor--disc.is-heading { display: block; }
-@starting-style { .cursor--disc.is-heading .cursor__disc { scale: 0; } }
-html:not(.has-cursor) .cursor { display: none; }
-.cursor.is-on { opacity: 1; }
-.cursor.is-native { opacity: 0; }
-.cursor__dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-gold-hi), var(--color-gold-lo));
-  translate: calc(var(--cx, 8px) - 8px) calc(var(--cy, 8px) - 8px);
-  transition: scale 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
-}
-.cursor.is-heading .cursor__dot { scale: 0; opacity: 0; }
-.cursor.is-down .cursor__dot { scale: 0.7; }
-.cursor__disc {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--color-ink);
-  translate: calc(var(--cx, 32px) - 32px) calc(var(--cy, 32px) - 32px);
-  scale: 0;
-  transition: scale 0.4s var(--ease-out);
-}
-.cursor.is-heading .cursor__disc { scale: 1; }
-.cursor.is-heading.is-down .cursor__disc { scale: 0.85; }
-
 /* ---------- Reduced motion, transparency, forced colours, touch ---------- */
 
 /* From the demo's base.css: a still page for visitors who ask for reduced motion. */
@@ -393,7 +411,7 @@ html:not(.has-cursor) .cursor { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .js .map__routes { clip-path: none; transition: none; }
-  :where(.home-hero) .dust, .map__ship { display: none; }
+  :where(.home-hero, .page-hero) .dust, .map__ship { display: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .loop-toggle { background: var(--color-paper-2); }
@@ -403,8 +421,8 @@ html:not(.has-cursor) .cursor { display: none; }
 }
 /* Phones keep half the motes; what is pressed answers at once. */
 @media (pointer: coarse) {
-  :where(.home-hero) .dust span:nth-child(2n) { display: none; }
-  :where(.home-hero) .btn:active { transform: scale(0.97); }
+  :where(.home-hero, .page-hero) .dust span:nth-child(2n) { display: none; }
+  :where(.home-hero, .page-hero) .btn:active { transform: scale(0.97); }
   .loop-toggle:active { transform: scale(0.94); }
 }
 
@@ -416,6 +434,7 @@ html:not(.has-cursor) .cursor { display: none; }
 }
 @media (max-width: 40rem) {
   .hero__foot { inset: auto 0 var(--space-md); }
+  .page-hero { min-height: calc(88svh - var(--ga-header-h)); }
   .map__label--hub { transform: translate(-50%, var(--space-xs)); }
   .marquee { padding-block: var(--space-xl); }
   .marquee li { font-size: var(--text-xl); gap: var(--space-lg); }

@@ -1,13 +1,9 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { League_Spartan } from "next/font/google";
 import { block, paragraphs, verticals } from "@/content";
 import { VideoLoop } from "./video-loop";
 import { TradeMap } from "./trade-map";
 import { Dust, Marquee, Spotlight, Words } from "./fx";
-
-// The demo hero's display face, loaded only on the page that shows the hero.
-const display = League_Spartan({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-league-spartan", display: "swap" });
 
 const stagger = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -24,7 +20,7 @@ export function HomeHero() {
   const ticker = [groups.slice(0, 2), groups.slice(2)].map((row) => row.flatMap((g) => g.names));
 
   return (
-    <div className={`home-hero ${display.variable}`}>
+    <div className="home-hero">
       <link rel="preload" as="image" href="/media/hero-harvest-poster.webp" fetchPriority="high" />
 
       <section className="hero" aria-labelledby="hero-title" data-loop>

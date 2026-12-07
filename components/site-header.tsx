@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { menu } from "@/content";
 
-/** The WordPress header: white, sticky, the GazMin lockup with its "Commodities" wordmark, a serif menu,
+/** The WordPress header: dark chrome, sticky, the GazMin lockup with its "Commodities" wordmark, the menu in a glass capsule,
  *  and below 922px a menu button that opens the menu as a panel under the bar (Astra's dropdown).
  *  The menu belongs to the page it was opened on, so any navigation (a link, the logo, Back) closes it;
  *  Escape closes it too and hands focus back to the button. */
