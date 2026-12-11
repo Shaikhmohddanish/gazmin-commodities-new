@@ -258,7 +258,21 @@ function PortraitBlock({ name, role, html, photo, reverse, light }: { name: stri
   );
 }
 
-function Pillars({ title, quote, note, members }: { title: string; quote: string; note?: string; members: { name: string; role: string; photo: string }[] }) {
+type Member = { name: string; role: string; photo: string };
+
+/** One person: round portrait, name, role (the team card of the WordPress Corporate Profile). */
+function TeamCard({ member }: { member: Member }) {
+  return (
+    <div className="ga-team-card">
+      <Photo file={member.photo} alt={member.name} sizes="150px" />
+      <h4 className="ga-team-name">{member.name}</h4>
+      <p className="ga-team-role">{member.role}</p>
+    </div>
+  );
+}
+
+/** Our Pillars: the quote, then the board on its own row and everyone else in a grid. */
+function Pillars({ title, quote, note, board = [], members }: { title: string; quote: string; note?: string; board?: Member[]; members: Member[] }) {
   return (
     <>
       <section className="ga-sec ga-section-dark" style={pad(undefined, [80, 20])}>
@@ -276,15 +290,24 @@ function Pillars({ title, quote, note, members }: { title: string; quote: string
       </section>
       <section className="ga-sec ga-section-dark" style={pad(undefined, [30, 30])}>
         <div className="ga-row">
-          {members.map((m) => (
-            <div key={m.name} className="ga-col" style={width(Math.floor(100 / members.length))}>
-              <div className="ga-team-card">
-                <Photo file={m.photo} alt={m.name} sizes="150px" />
-                <h4 className="ga-team-name">{m.name}</h4>
-                <p className="ga-team-role">{m.role}</p>
-              </div>
-            </div>
-          ))}
+          <div className="ga-col">
+            {board.length > 0 && (
+              <ul className="ga-team-board">
+                {board.map((m) => (
+                  <li key={m.name}>
+                    <TeamCard member={m} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ul className="ga-team-grid">
+              {members.map((m) => (
+                <li key={m.name}>
+                  <TeamCard member={m} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
       <section className="ga-sec ga-section-dark" style={pad(undefined, [0, 70])}>
@@ -441,7 +464,7 @@ function Section({ call, anchor }: { call: Call; anchor?: string }) {
     case "portraitBlock":
       return <PortraitBlock {...(a0 as { name: string; role: string; html: string; photo: string })} />;
     case "pillarsSection":
-      return <Pillars {...(a0 as { title: string; quote: string; members: { name: string; role: string; photo: string }[] })} />;
+      return <Pillars {...(a0 as { title: string; quote: string; board?: Member[]; members: Member[] })} />;
     case "section":
       return <PlainSection settings={a0 as { css_classes?: string; padding?: Pad }} columns={a1 as Widget[]} />;
     default:

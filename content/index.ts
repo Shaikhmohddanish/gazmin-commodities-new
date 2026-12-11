@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import data from "./commodities.json";
 import newProductData from "./new-products.json";
+import team from "./team.json";
 
 export type Call = { t: string; a: unknown[] };
 type Page = { slug: string; title: string; sections: Call[] };
@@ -80,7 +81,14 @@ const IMAGE_FIXES: Record<string, string> = {
   "Construction & Industrial Materials": "why-03.jpg",
 };
 
+// Corporate Profile's Our Pillars listed only the two principals, under a note that profiles would follow.
+// At the client's request it now carries the team from gazminintl.com/who-we-are/ (team.json): the board
+// on its own row, then everyone else. The note goes, since the profiles are here.
 function corrected(call: Call): Call {
+  if (call.t === "pillarsSection") {
+    const { title, quote } = call.a[0] as { title: string; quote: string };
+    return { ...call, a: [{ title, quote, board: team.board, members: team.members }, ...call.a.slice(1)] };
+  }
   if (call.t !== "block") return call;
   const b = call.a[0] as Block;
   const fixed = { ...b, html: b.html.replace(AGENCY_NOTE, ""), img: IMAGE_FIXES[b.title] ?? b.img };
